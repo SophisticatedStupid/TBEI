@@ -1,0 +1,48 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.156
+Model:                            OLS   Adj. R-squared:                  0.156
+Method:                 Least Squares   F-statistic:                     21.46
+Date:                Sat, 12 Dec 2026   Prob (F-statistic):           8.32e-71
+Time:                        17:26:18   Log-Likelihood:            -1.1381e+06
+No. Observations:              585546   AIC:                         2.276e+06
+Df Residuals:                  585523   BIC:                         2.276e+06
+Df Model:                          22                                         
+Covariance Type:              cluster                                         
+=====================================================================================================================
+                                                        coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------
+Intercept                                             1.4858      0.122     12.163      0.000       1.246       1.725
+C(b_sub, Treatment(reference='gt500'))[T.0_50]        0.0198      0.199      0.099      0.921      -0.371       0.411
+C(b_sub, Treatment(reference='gt500'))[T.100_200]     0.3825      0.164      2.327      0.020       0.060       0.705
+C(b_sub, Treatment(reference='gt500'))[T.200_500]     0.3858      0.151      2.549      0.011       0.089       0.682
+C(b_sub, Treatment(reference='gt500'))[T.50_100]      0.2405      0.209      1.149      0.251      -0.170       0.651
+C(b_ccb, Treatment(reference='gt500'))[T.0_50]        1.5334      0.258      5.940      0.000       1.027       2.039
+C(b_ccb, Treatment(reference='gt500'))[T.100_200]     0.9468      0.189      5.002      0.000       0.576       1.318
+C(b_ccb, Treatment(reference='gt500'))[T.200_500]     0.4139      0.145      2.860      0.004       0.130       0.698
+C(b_ccb, Treatment(reference='gt500'))[T.50_100]      1.4251      0.223      6.391      0.000       0.988       1.862
+C(b_tf, Treatment(reference='gt500'))[T.0_50]        -0.5699      0.226     -2.523      0.012      -1.013      -0.127
+C(b_tf, Treatment(reference='gt500'))[T.100_200]     -0.2998      0.174     -1.721      0.085      -0.641       0.042
+C(b_tf, Treatment(reference='gt500'))[T.200_500]     -0.2221      0.123     -1.805      0.071      -0.463       0.019
+C(b_tf, Treatment(reference='gt500'))[T.50_100]      -0.4405      0.203     -2.175      0.030      -0.837      -0.043
+C(b_div, Treatment(reference='gt500'))[T.0_50]        0.8312      0.267      3.117      0.002       0.309       1.354
+C(b_div, Treatment(reference='gt500'))[T.100_200]     0.5133      0.177      2.902      0.004       0.167       0.860
+C(b_div, Treatment(reference='gt500'))[T.200_500]     0.2230      0.124      1.795      0.073      -0.021       0.467
+C(b_div, Treatment(reference='gt500'))[T.50_100]      0.7555      0.219      3.447      0.001       0.326       1.185
+C(continent)[T.Asia]                                  0.4622      0.188      2.462      0.014       0.094       0.830
+C(continent)[T.Europe]                               -0.6503      0.154     -4.218      0.000      -0.952      -0.348
+C(continent)[T.North America]                        -0.9658      0.139     -6.955      0.000      -1.238      -0.694
+C(continent)[T.Oceania]                              -1.2914      0.128    -10.088      0.000      -1.542      -1.041
+C(continent)[T.Seven seas (open ocean)]              -1.5695      0.493     -3.185      0.001      -2.535      -0.604
+C(continent)[T.South America]                        -0.5800      0.164     -3.539      0.000      -0.901      -0.259
+==============================================================================
+Omnibus:                   104427.688   Durbin-Watson:                   0.350
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           172544.321
+Skew:                           1.215   Prob(JB):                         0.00
+Kurtosis:                       4.080   Cond. No.                         62.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)
+
+Moran's I of residuals (50k sample, KNN k=8, row-standardised): 0.6894, p_sim=0.010

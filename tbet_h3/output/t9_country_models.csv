@@ -1,0 +1,25 @@
+sample,outcome,term,coef,se,lo95,hi95,p,n
+All countries (pop >= 0.5 M),tau_m deaths / person-yr,lpga,1.432,0.4647,0.5212,2.343,0.00206,169
+All countries (pop >= 0.5 M),tau_m deaths / person-yr,lgdp,0.07875,0.2028,-0.3188,0.4763,0.6978,169
+All countries (pop >= 0.5 M),tau_m deaths / person-yr,lpga:lgdp,-0.4012,0.2896,-0.9688,0.1663,0.1659,169
+All countries (pop >= 0.5 M),tau loss / GDP,lpga,1.336,0.2427,0.8605,1.812,3.694e-08,169
+All countries (pop >= 0.5 M),tau loss / GDP,lgdp,-0.2836,0.1331,-0.5445,-0.02275,0.0331,169
+All countries (pop >= 0.5 M),tau loss / GDP,lpga:lgdp,0.1524,0.1319,-0.1062,0.411,0.2481,169
+"All countries (pop >= 0.5 M), + WGI",tau_m deaths / person-yr,lgdp,0.7162,0.3443,0.04128,1.391,0.03754,168
+"All countries (pop >= 0.5 M), + WGI",tau_m deaths / person-yr,lpga:lgdp,-0.2281,0.19,-0.6006,0.1443,0.2299,168
+"All countries (pop >= 0.5 M), + WGI",tau_m deaths / person-yr,gov_eff,-1.535,0.7013,-2.909,-0.1605,0.02861,168
+"All countries (pop >= 0.5 M), + WGI",tau loss / GDP,lgdp,-0.1154,0.2511,-0.6076,0.3768,0.6458,168
+"All countries (pop >= 0.5 M), + WGI",tau loss / GDP,lpga:lgdp,0.1996,0.13,-0.05525,0.4544,0.1248,168
+"All countries (pop >= 0.5 M), + WGI",tau loss / GDP,gov_eff,-0.314,0.31,-0.9215,0.2935,0.3111,168
+Hazard PGA >= 0.1 g,tau_m deaths / person-yr,lpga,1.46,0.3638,0.7472,2.173,5.97e-05,78
+Hazard PGA >= 0.1 g,tau_m deaths / person-yr,lgdp,0.835,0.3246,0.1989,1.471,0.01009,78
+Hazard PGA >= 0.1 g,tau_m deaths / person-yr,lpga:lgdp,-1.153,0.4058,-1.948,-0.3575,0.004499,78
+Hazard PGA >= 0.1 g,tau loss / GDP,lpga,1.55,0.3041,0.9535,2.146,3.484e-07,78
+Hazard PGA >= 0.1 g,tau loss / GDP,lgdp,0.3453,0.2278,-0.1013,0.7918,0.1297,78
+Hazard PGA >= 0.1 g,tau loss / GDP,lpga:lgdp,-0.3348,0.2038,-0.7342,0.06458,0.1004,78
+"Hazard PGA >= 0.1 g, + WGI",tau_m deaths / person-yr,lgdp,1.053,0.4502,0.1707,1.935,0.01933,77
+"Hazard PGA >= 0.1 g, + WGI",tau_m deaths / person-yr,lpga:lgdp,-0.4236,0.3633,-1.136,0.2884,0.2436,77
+"Hazard PGA >= 0.1 g, + WGI",tau_m deaths / person-yr,gov_eff,-2.011,0.8886,-3.752,-0.2691,0.02365,77
+"Hazard PGA >= 0.1 g, + WGI",tau loss / GDP,lgdp,0.3484,0.2254,-0.09326,0.7901,0.1221,77
+"Hazard PGA >= 0.1 g, + WGI",tau loss / GDP,lpga:lgdp,-0.3513,0.3194,-0.9773,0.2746,0.2713,77
+"Hazard PGA >= 0.1 g, + WGI",tau loss / GDP,gov_eff,0.01538,0.4203,-0.8084,0.8392,0.9708,77

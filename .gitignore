@@ -1,0 +1,19 @@
+# Raw and processed data: large (~2.5 GB) and re-downloadable; see each folder's README
+tbet_h1/data/
+tbet_h2/data/
+tbet_h3/data/
+
+# Publisher PDFs and their text extracts used to check case-study inputs (copyrighted)
+tbet_h2/lit/*.pdf
+tbet_h2/lit/*.txt
+
+# Superseded build
+TBET_Manuscript_merged.docx
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*.docx
+.DS_Store
+Thumbs.db

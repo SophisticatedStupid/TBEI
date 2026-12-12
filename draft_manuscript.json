@@ -1,0 +1,1132 @@
+[
+[
+"Tectonic Border Equilibrium: Quantifying Land Creation, Land Loss and Human Exposure at Plate Boundaries",
+false,
+false
+],
+[
+"Khan Tahsin AbrarIndependent Researcher, BangladeshORCID: 0009-0009-4631-6768 · khan.tahsin.abrar.kta@gmail.com",
+false,
+false
+],
+[
+"Target: Earth's Future / Communications Earth & Environment / Anthropocene. Text in [square brackets] marks results you must fill from your own analysis. Do not submit with placeholders.",
+false,
+false
+],
+[
+"",
+false,
+false
+],
+[
+"Abstract",
+false,
+false
+],
+[
+"Plate boundaries create land through uplift, arc volcanism and accretion, and destroy it through subsidence, tsunami erosion and ground failure. They also host a large share of the world's population. Prior work has documented each process separately, and has noted that ancient and modern settlements cluster near active tectonic belts. What is missing is a quantitative framework that links the net balance of land creation and destruction to the costs and benefits faced by the people living there. Here we propose Tectonic Border Equilibrium Theory (TBET) and formalise it as a dimensionless Tectonic Equilibrium Index (TEI).",
+false,
+false
+],
+[
+"The TEI measures, for a given segment and time window, whether vertical and areal land change is net-creative, net-destructive, or balanced across the seismic cycle. We combine:",
+false,
+false
+],
+[
+"the PB2002 plate boundary model",
+true,
+false
+],
+[
+"a global compilation of last-interglacial marine terraces",
+true,
+false
+],
+[
+"coseismic deformation from geodetic studies",
+true,
+false
+],
+[
+"satellite-derived shoreline change",
+true,
+false
+],
+[
+"gridded population, GDP and seismic risk",
+true,
+false
+],
+[
+"With these we test three hypotheses: (H1) population density is elevated near convergent boundaries after controlling for climate, coastal access and soils; (H2) net land change differs systematically by boundary type; and (H3) the \"tectonic tax\", measured as expected annual loss and fatality rate, is moderated by adaptive capacity.",
+false,
+false
+],
+[
+"[We find that … (insert main quantitative results, e.g., effect sizes, TEI ranges by boundary type, moderation coefficient).] Case studies of the 2010 Maule, 2011 Tohoku and 2024 Noto earthquakes and the Himalayan front show that a single event can both create and destroy land. Over multiple cycles, long-term coastal change reflects only a small residual of the coseismic signal. TBET reframes plate boundaries as zones of quantifiable, time-scale-dependent balance rather than simple hazard zones, and provides a basis for including long-term land-level change in resilience planning.",
+false,
+false
+],
+[
+"Keywords: plate boundaries; seismic cycle; coastal uplift; coseismic subsidence; tectonic geomorphology; human exposure; disaster risk; resilience",
+false,
+false
+],
+[
+"Highlights (Elsevier format, ≤85 characters each)",
+false,
+false
+],
+[
+"A dimensionless index quantifies net land creation vs. loss at plate boundaries",
+true,
+false
+],
+[
+"Single earthquakes create and destroy land; long-term change is a small residual",
+true,
+false
+],
+[
+"Population exposure near convergent margins is tested against tectonic benefits",
+true,
+false
+],
+[
+"Adaptive capacity moderates the \"tectonic tax\" of loss and fatality",
+true,
+false
+],
+[
+"The framework links seismic-cycle geodesy to long-term coastal planning",
+true,
+false
+],
+[
+"",
+false,
+false
+],
+[
+"1. Introduction",
+false,
+false
+],
+[
+"Plate boundaries are where the Earth's surface is most actively made and unmade. Collisional orogens raise mountain belts. Subduction zones build volcanic arcs and accrete sediment onto continental margins. Great earthquakes can lift or drop kilometres of coastline in seconds. These same zones host many of the world's largest cities. Jackson (2006) famously described the relationship as a \"fatal attraction\": settlements grew at the foot of active mountain fronts for their water and fertile land, then expanded into megacities exposed to rare but devastating earthquakes. Bilham (1988) and England and Jackson (2011) made the same point for urban growth.",
+false,
+false
+],
+[
+"Two bodies of work rarely meet.",
+false,
+false
+],
+[
+"Geoscientists have quantified vertical land motion in great detail across the seismic cycle. This includes:",
+false,
+false
+],
+[
+"coseismic uplift and subsidence (Plafker and Savage, 1970; Farías et al., 2010)",
+true,
+false
+],
+[
+"interseismic and postseismic deformation (Ozawa et al., 2011)",
+true,
+false
+],
+[
+"long-term uplift recorded by marine terraces (Pedoja et al., 2011, 2014)",
+true,
+false
+],
+[
+"Archaeologists and social scientists have examined why societies settle and persist near tectonic boundaries. Examples include the resource and landscape arguments of King and Bailey (2006) and Bailey and King (2011), and the statistical association between ancient civilisations and the southern Eurasian plate margin shown by Force (2008).",
+false,
+false
+],
+[
+"What neither body of work provides is a common, quantitative language connecting the net balance of land creation and destruction to the costs and benefits borne by human populations.",
+false,
+false
+],
+[
+"This paper proposes such a framework, Tectonic Border Equilibrium Theory (TBET). Its central claim is that plate boundaries are zones of dynamic equilibrium between land-creating and land-destroying processes. Whether a boundary segment behaves as net-creative, net-destructive or balanced depends strongly on the time scale considered. Human settlement in these zones can be understood as accepting a persistent \"tectonic tax\" (elevated expected loss) in exchange for \"tectonic benefits\" such as water, fertile soils, relief and coastal resources.",
+false,
+false
+],
+[
+"We make three contributions:",
+false,
+false
+],
+[
+"We formalise TBET as a dimensionless Tectonic Equilibrium Index (TEI) computable from geodetic, geomorphic and remote-sensing data.",
+true,
+false
+],
+[
+"We test three falsifiable hypotheses about land change, settlement and loss at global scale.",
+true,
+false
+],
+[
+"We illustrate the framework with case studies spanning subduction, intraplate-reverse and collisional settings.",
+true,
+false
+],
+[
+"2. Background and previous work",
+false,
+false
+],
+[
+"2.1 Vertical land change across the seismic cycle",
+false,
+false
+],
+[
+"Elastic rebound theory predicts that much of the deformation accumulated between earthquakes is recovered during them. At subduction zones, the overriding plate is dragged down and shortened during the interseismic period. During megathrust rupture, the area above the shallow slip patch is uplifted, while a zone further landward subsides across a hinge line.",
+false,
+false
+],
+[
+"The 2010 Mw 8.8 Maule earthquake in Chile is a clear example. Field measurements at 33 sites recorded land-level changes from +2.5 m to −1 m along a ~500 km rupture (Farías et al., 2010). The 1960 Valdivia earthquake produced widespread coastal subsidence (Plafker and Savage, 1970). The 2011 Mw 9.0 Tohoku-oki earthquake caused coastal subsidence of up to about 1.1 m along the Sanriku and Sendai coasts (Imakiire and Koarai, 2012), which amplified tsunami inundation and long-term flooding.",
+false,
+false
+],
+[
+"2.2 Long-term coastal uplift and the time-scale paradox",
+false,
+false
+],
+[
+"Over many seismic cycles, a small fraction of deformation becomes permanent. Pedoja et al. (2011) compiled 890 last-interglacial (MIS 5e, ~122 ka) palaeoshoreline records. They found most coasts have risen relative to sea level, with mean rates above 0.2 mm/yr and faster rates at active margins. Pedoja et al. (2014) extended this to multiple highstands and reported mean apparent uplift rates from ~0.01 mm/yr at hotspots to ~1.5 mm/yr in continental collision zones.",
+false,
+false
+],
+[
+"At some margins, short-term and long-term records disagree in sign. Along the Pacific coast of northeast Japan, late-Quaternary terraces indicate long-term uplift. A century of geodetic observation, however, shows subsidence, a mismatch discussed before and after the Tohoku earthquake (Nishimura, 2014). Such discrepancies are central to TBET: equilibrium cannot be assessed from any single time window.",
+false,
+false
+],
+[
+"2.3 Land creation by volcanism, accretion and orogeny",
+false,
+false
+],
+[
+"Arc volcanism at subduction zones is driven mainly by flux melting of the mantle wedge, triggered by water released from the descending slab (Grove et al., 2012). It builds island arcs such as Japan, the Aleutians and much of Indonesia. Accretionary and collisional orogens add crust to continental margins over geological time (Cawood and Buchan, 2007). In the Himalaya, long-term rock uplift and fluvial incision are balanced across the range front, and the seismic cycle on the Main Himalayan Thrust is closely tied to mountain building (Lavé and Avouac, 2001; Avouac, 2003). Willett and Brandon (2002) formalised the concept of steady state in mountain belts, where tectonic influx is balanced by erosional outflux.",
+false,
+false
+],
+[
+"2.4 Human settlement and tectonics",
+false,
+false
+],
+[
+"Force (2008) showed that the founding sites of many Eastern Hemisphere civilisations lie close to the southern margin of the Eurasian plate, more than chance predicts. He also found that the longest-lasting civilisations tended to lie farthest from plate boundaries. King and Bailey (2006) and Bailey and King (2011) argued that tectonically active landscapes offer:",
+false,
+false
+],
+[
+"topographic barriers and corridors",
+true,
+false
+],
+[
+"reliable water from fault-controlled springs",
+true,
+false
+],
+[
+"diverse ecological niches that attracted early human populations",
+true,
+false
+],
+[
+"Small and Naumann (2001) documented substantial global populations living near historically active volcanoes. Modern risk models now quantify expected losses globally (Silva et al., 2020).",
+false,
+false
+],
+[
+"2.5 The gap",
+false,
+false
+],
+[
+"These literatures establish that plate boundaries both build and destroy land, and that people live there anyway. They do not provide:",
+false,
+false
+],
+[
+"a single metric that summarises net land change across time scales",
+true,
+false
+],
+[
+"a test of whether settlement near boundaries reflects measurable tectonic benefits",
+true,
+false
+],
+[
+"an estimate of how much of the resulting cost is offset by adaptive capacity",
+true,
+false
+],
+[
+"TBET addresses these three gaps.",
+false,
+false
+],
+[
+"3. Conceptual framework",
+false,
+false
+],
+[
+"3.1 Definitions",
+false,
+false
+],
+[
+"Land-creating processes add land area or elevation relative to sea level:",
+false,
+false
+],
+[
+"coseismic and interseismic uplift",
+true,
+false
+],
+[
+"volcanic accretion",
+true,
+false
+],
+[
+"tectonic accretion",
+true,
+false
+],
+[
+"orogenic rock uplift",
+true,
+false
+],
+[
+"Land-destroying processes remove land area or elevation:",
+false,
+false
+],
+[
+"coseismic and interseismic subsidence",
+true,
+false
+],
+[
+"tsunami-driven erosion",
+true,
+false
+],
+[
+"landsliding",
+true,
+false
+],
+[
+"liquefaction-induced settlement",
+true,
+false
+],
+[
+"We restrict \"destruction\" to processes triggered or controlled by tectonics. Non-tectonic subsidence (for example, groundwater extraction) is treated as a confounder and reported separately (Section 6.5).",
+false,
+false
+],
+[
+"A boundary segment is in dynamic equilibrium over a time window T when the summed land-creating and land-destroying changes approximately cancel. Its net state is then small relative to the gross changes that occur within the window.",
+false,
+false
+],
+[
+"3.2 The vertical Tectonic Equilibrium Index (TEI_v)",
+false,
+false
+],
+[
+"For a coastal or land segment i over a full seismic cycle or chosen window T, let Δz_co, Δz_inter and Δz_post denote the coseismic, interseismic and postseismic vertical displacements. We define:",
+false,
+false
+],
+[
+"$$\\mathrm{TEI}_{v,i} = \\frac{\\Delta z_{co} + \\Delta z_{inter} + \\Delta z_{post}}{|\\Delta z_{co}| + |\\Delta z_{inter}| + |\\Delta z_{post}|}$$",
+false,
+false
+],
+[
+"TEI_v ranges from −1 to +1:",
+false,
+false
+],
+[
+"Sign: whether the segment is net-creative (positive) or net-destructive (negative).",
+true,
+false
+],
+[
+"Magnitude: departure from equilibrium. Values near 0 indicate a nearly elastic, balanced cycle. Values near ±1 indicate one-directional change.",
+true,
+false
+],
+[
+"Where full-cycle observations are unavailable, the numerator is estimated from long-term rates:",
+false,
+false
+],
+[
+"$$\\Delta z_{net} \\approx \\dot{u}_{LT} \\cdot T_{rec}$$",
+false,
+false
+],
+[
+"where $\\dot{u}_{LT}$ is the marine-terrace-derived uplift rate and $T_{rec}$ is the recurrence interval of great earthquakes. The denominator is estimated from observed coseismic and interseismic magnitudes. For Maule-type cycles, a long-term rate of ~1 mm/yr over a ~175-year recurrence yields ~0.2 m net, against metre-scale gross motion. This implies |TEI_v| well below 0.5. [Replace with computed values.]",
+false,
+false
+],
+[
+"3.3 The areal Tectonic Equilibrium Index (TEI_A)",
+false,
+false
+],
+[
+"For shorelines, we define an analogous areal index from land gained (A⁺) and land lost (A⁻) through tectonically attributable processes over T:",
+false,
+false
+],
+[
+"$$\\mathrm{TEI}_{A,i} = \\frac{A^{+}_i - A^{-}_i}{A^{+}_i + A^{-}_i}$$",
+false,
+false
+],
+[
+"A⁺ and A⁻ are derived from satellite shoreline change. Changes are attributed to tectonics only within event-affected windows or where vertical motion is independently documented (Section 4.3).",
+false,
+false
+],
+[
+"3.4 Tectonic tax and tectonic benefit",
+false,
+false
+],
+[
+"The tectonic tax τ for grid cell j is the expected annual cost of tectonic hazards, normalised by economic output:",
+false,
+false
+],
+[
+"$$\\tau_j = \\mathrm{EAL}_j / \\mathrm{GDP}_j$$",
+false,
+false
+],
+[
+"with a mortality analogue $\\tau^{m}_j$ (expected annual fatalities per 100,000 people). EAL is expected annual loss from the GEM global seismic risk model (Silva et al., 2020).",
+false,
+false
+],
+[
+"The tectonic benefit B_j is a composite of proxies plausibly produced by tectonic activity:",
+false,
+false
+],
+[
+"volcanic and young fertile soils (Andosol fraction)",
+true,
+false
+],
+[
+"spring and groundwater availability",
+true,
+false
+],
+[
+"orographic precipitation",
+true,
+false
+],
+[
+"topographic relief",
+true,
+false
+],
+[
+"natural harbour density",
+true,
+false
+],
+[
+"mineral resources",
+true,
+false
+],
+[
+"Each is standardised and combined by principal component analysis.",
+false,
+false
+],
+[
+"3.5 Hypotheses",
+false,
+false
+],
+[
+"H1 (settlement). After controlling for climate, distance to coast, river access and soil quality, population density is higher near convergent plate boundaries than at equivalent distances from passive margins and plate interiors. The excess is partly explained by B.",
+true,
+false
+],
+[
+"H2 (land balance). TEI_v and TEI_A differ systematically by boundary type. Convergent margins are net-creative on 10⁴–10⁵-year time scales but close to equilibrium (|TEI| small) over single seismic cycles. Transform boundaries are near zero in vertical terms.",
+true,
+false
+],
+[
+"H3 (adaptation). The fatality component of the tectonic tax declines with adaptive capacity (GDP per capita, building-code enforcement) more steeply than the economic component does.",
+true,
+false
+],
+[
+"Figure 1 [conceptual diagram, to be drawn]: a schematic plate boundary showing land-creating processes (uplift, arc volcanism, accretion) and land-destroying processes (subsidence, tsunami erosion, liquefaction), with a time axis showing coseismic, interseismic and long-term contributions to TEI.",
+false,
+false
+],
+[
+"4. Data and methods",
+false,
+false
+],
+[
+"4.1 Study domain and grid",
+false,
+false
+],
+[
+"The analysis uses a global 0.1° (~10 km) land grid, plus a coastal segment dataset at 10 km spacing. Each cell is assigned:",
+false,
+false
+],
+[
+"distance to the nearest plate boundary in PB2002 (Bird, 2003)",
+true,
+false
+],
+[
+"boundary type: subduction, continental collision, transform, divergent, or diffuse orogen",
+true,
+false
+],
+[
+"a distance-band class (0–50, 50–100, 100–200, 200–500, >500 km)",
+true,
+false
+],
+[
+"4.2 Datasets",
+false,
+false
+],
+[
+"",
+false,
+true
+],
+[
+"[Add exact versions, access dates and DOIs for every dataset.]",
+false,
+false
+],
+[
+"4.3 Computing TEI",
+false,
+false
+],
+[
+"TEI_v is computed for segments with at least one documented great earthquake and a long-term uplift estimate within 50 km:",
+false,
+false
+],
+[
+"Coseismic Δz comes from field and geodetic observations.",
+true,
+false
+],
+[
+"Interseismic Δz comes from GNSS velocities multiplied by the recurrence interval.",
+true,
+false
+],
+[
+"Postseismic Δz comes from published time series where available; otherwise it is bracketed with a sensitivity range.",
+true,
+false
+],
+[
+"Uncertainties are propagated by Monte Carlo sampling (10,000 draws) of all inputs, including MIS 5e sea level (0 ± 10 m) and recurrence intervals.",
+true,
+false
+],
+[
+"TEI_A is computed by differencing shorelines before and after each event, within buffers defined by mapped deformation. These event-based changes are compared with background change rates outside event windows to separate tectonic from non-tectonic (wave, fluvial, human) shoreline change.",
+false,
+false
+],
+[
+"4.4 Settlement model (H1)",
+false,
+false
+],
+[
+"Log population density is modelled as a function of:",
+false,
+false
+],
+[
+"distance band × boundary type",
+true,
+false
+],
+[
+"tectonic benefit B",
+true,
+false
+],
+[
+"controls: climate zone, mean annual precipitation and temperature, distance to coast, distance to major river, elevation, slope, and soil productivity",
+true,
+false
+],
+[
+"Two complementary approaches are used:",
+false,
+false
+],
+[
+"A spatial error model, to account for spatial autocorrelation (verified by Moran's I on residuals).",
+true,
+false
+],
+[
+"Gradient-boosted trees with SHAP values, to capture non-linear effects.",
+true,
+false
+],
+[
+"Spatial block cross-validation (500 km blocks) is used to avoid optimistic performance estimates. Mediation analysis tests what share of the boundary-distance effect is carried by B.",
+false,
+false
+],
+[
+"4.5 Loss and adaptation model (H3)",
+false,
+false
+],
+[
+"At grid level, τ and τ^m are regressed on hazard (GEM peak ground acceleration with 10% exceedance in 50 years), GDP per capita and a governance or building-code index, including a hazard × GDP interaction.",
+false,
+false
+],
+[
+"At event level, fatalities from NOAA NCEI/EM-DAT (1960–present) are modelled with negative binomial regression, using magnitude, depth, exposed population and national GDP per capita as predictors. A steeper negative coefficient for fatalities than for economic loss would support H3.",
+false,
+false
+],
+[
+"4.6 Robustness checks",
+false,
+false
+],
+[
+"Exclude the 30 largest cities to test whether megacities drive H1.",
+true,
+false
+],
+[
+"Vary distance bands and use alternative boundary models.",
+true,
+false
+],
+[
+"Run analyses separately by continent and by boundary type.",
+true,
+false
+],
+[
+"Use historical population (GHSL 1975) to reduce the influence of recent urban growth.",
+true,
+false
+],
+[
+"Use placebo boundaries (randomly rotated plate geometry) to estimate the null distribution of distance effects.",
+true,
+false
+],
+[
+"4.7 Code and reproducibility",
+false,
+false
+],
+[
+"All analyses are implemented in Python (GeoPandas, xarray, rasterio, statsmodels, PySAL, scikit-learn, SHAP). [Deposit code and derived data in Zenodo with a DOI before submission.]",
+false,
+false
+],
+[
+"5. Results [to be completed from your analysis]",
+false,
+false
+],
+[
+"5.1 Global distribution of population relative to plate boundaries",
+false,
+false
+],
+[
+"[Report the share of world population within 50, 100 and 200 km of each boundary type, for 1975 and 2020. Figure 2: global map of population density with boundary types; inset of density vs distance curves by boundary type.]",
+false,
+false
+],
+[
+"5.2 Settlement model (H1)",
+false,
+false
+],
+[
+"[Report coefficients for distance bands by boundary type with 95% confidence intervals, model fit (spatial CV R²), Moran's I of residuals, mediation share carried by B, and the placebo test p-value. Table 2 shell: rows = distance bands × boundary type; columns = coefficient, SE, 95% CI, with/without B.]",
+false,
+false
+],
+[
+"5.3 Tectonic Equilibrium Index by boundary type (H2)",
+false,
+false
+],
+[
+"[Report TEI_v distributions by boundary type over single cycles and over 10⁴–10⁵ years; TEI_A for documented events. Figure 3: violin plots of TEI_v by boundary type and time scale. Table 3: segment-level TEI with uncertainties.]",
+false,
+false
+],
+[
+"5.4 Tectonic tax and adaptive capacity (H3)",
+false,
+false
+],
+[
+"[Report the hazard × GDP interaction for τ and τ^m, event-level negative binomial results, and the comparison of slopes. Figure 4: partial dependence of fatality rate and loss ratio on GDP per capita at fixed hazard.]",
+false,
+false
+],
+[
+"6. Case studies",
+false,
+false
+],
+[
+"6.1 Central Chile: one event, two outcomes",
+false,
+false
+],
+[
+"The 2010 Maule earthquake ruptured ~500 km of the Nazca–South America megathrust. It uplifted the coast nearest the trench by up to ~2.5 m, notably at the Arauco Peninsula and Santa María Island, while areas farther landward and in the northern segment subsided by up to ~1 m (Farías et al., 2010; Vargas et al., 2011). The rupture coincided with segments that failed in 1835 and 1928. Its slip correlated with the pre-earthquake pattern of interseismic locking (Moreno et al., 2010), indicating that much of the strain stored since 1835 was released elastically.",
+false,
+false
+],
+[
+"In TBET terms, the event produced large gross creation and destruction, but a small net residual relative to the long-term uplift recorded by terraces. Over a single cycle, then, the segment is close to equilibrium. Uplifted land at Arauco and subsided estuaries farther north illustrate how a single event redistributes coastal assets.",
+false,
+false
+],
+[
+"[Insert computed TEI_v for the Arauco and Maule segments.]",
+false,
+false
+],
+[
+"6.2 Northeast Japan: the time-scale paradox",
+false,
+false
+],
+[
+"The Pacific coast of Tohoku shows late-Quaternary uplift in terrace records but subsidence over a century of geodetic observation. The 2011 Tohoku-oki earthquake added coseismic subsidence of up to about 1.1 m at Ishinomaki (Imakiire and Koarai, 2012). This deepened tsunami inundation and forced the raising of coastal land in reconstruction. Postseismic deformation has since partly reversed the subsidence in some areas (Nishimura, 2014).",
+false,
+false
+],
+[
+"The Tohoku coast is therefore the clearest example that equilibrium must be evaluated across time scales. Its decadal TEI_v is strongly negative. Its long-term TEI_v is positive. Planning based on either alone would be misleading.",
+false,
+false
+],
+[
+"6.3 Noto Peninsula, 2024: instantaneous land creation",
+false,
+false
+],
+[
+"The 1 January 2024 Mw 7.5 Noto Peninsula earthquake occurred on south-dipping reverse faults beneath the northern coast. Field mapping of uplifted coralline algae documented coastal uplift along roughly 100 km of coastline, with maxima of 5.2 m near Cape Saruyama and about 2.7 m near Cape Kurasaki. This exposed about 4.4 km² of former seafloor (Goto et al., 2026). SAR imagery showed the shoreline advancing seaward by up to about 200 m around Minazuki Bay (GSI, 2024). More than 15 fishing ports were left raised and unusable.",
+false,
+false
+],
+[
+"The event is net-creative in areal terms (TEI_A ≈ +1 locally). It also shows that land creation is not a benefit by default: uplift destroyed harbour function and coastal livelihoods while adding land.",
+false,
+false
+],
+[
+"6.4 The Himalayan front: steady-state mountain building",
+false,
+false
+],
+[
+"In central Nepal, Holocene fluvial incision across the range front records long-term uplift balanced by erosion (Lavé and Avouac, 2001; Avouac, 2003). This is a natural example of the steady state described by Willett and Brandon (2002). Great earthquakes on the Main Himalayan Thrust, including the 2015 Gorkha earthquake (Galetzka et al., 2015), contribute episodically to this uplift.",
+false,
+false
+],
+[
+"Here, equilibrium is between tectonic land creation and erosional land removal rather than between uplift and subsidence. This shows that TBET must account for surface processes, not tectonics alone. The Ganges–Brahmaputra delta downstream, including Bangladesh, receives the eroded sediment. This links the Himalayan tectonic balance to delta land building and loss hundreds of kilometres away. [Optional extension: a delta-scale TEI_A analysis.]",
+false,
+false
+],
+[
+"6.5 Mexico City: a confounder case",
+false,
+false
+],
+[
+"Mexico City lies within a tectonically active region. However, its dominant land-level change is rapid subsidence from groundwater extraction, among the fastest measured anywhere (Chaussard et al., 2014). Its seismic vulnerability is driven largely by amplification of shaking in soft lake-bed clays. This case defines the boundary of TBET: human-driven subsidence in a tectonic setting is not part of tectonic equilibrium. It must be separated from tectonic signals in any TEI calculation.",
+false,
+false
+],
+[
+"7. Discussion",
+false,
+false
+],
+[
+"7.1 Equilibrium is a time-scale problem",
+false,
+false
+],
+[
+"The case studies show that the same coastline can look strongly net-destructive over decades, close to balanced over a seismic cycle, and net-creative over 10⁵ years. This is the core physical insight of TBET. \"Equilibrium\" is not a property of a place but of a place and a time window. The TEI makes this dependence explicit and comparable between regions. [Link to the H2 results.]",
+false,
+false
+],
+[
+"7.2 Why people accept the tectonic tax",
+false,
+false
+],
+[
+"If H1 holds, settlement near convergent boundaries reflects real, measurable tectonic benefits rather than ignorance of risk. This is consistent with Jackson's (2006) observation that cities formed at mountain fronts for water and fertile land, and with Force's (2008) statistical association for ancient civilisations. TBET adds a quantitative trade-off: benefits B against cost τ.",
+false,
+false
+],
+[
+"Force's further finding, that the longest-lasting civilisations lay farthest from boundaries, suggests the tax can accumulate. Whether modern adaptive capacity changes that balance is the question H3 addresses. [Interpret your results here.]",
+false,
+false
+],
+[
+"7.3 Implications for planning",
+false,
+false
+],
+[
+"Coastal planning in tectonic regions typically considers sea-level rise but rarely considers tectonic vertical motion over the lifetime of infrastructure. TBET suggests three changes:",
+false,
+false
+],
+[
+"Combine TEI_v and sea-level projections into a single relative land-level outlook.",
+true,
+false
+],
+[
+"Design ports and coastal defences for both sudden uplift (as at Noto) and sudden subsidence (as at Tohoku).",
+true,
+false
+],
+[
+"Treat expected land-level change as part of the tectonic tax in cost-benefit analysis.",
+true,
+false
+],
+[
+"7.4 Limitations",
+false,
+false
+],
+[
+"Coseismic data cover only a few decades and are biased toward recent, well-instrumented events.",
+true,
+false
+],
+[
+"Marine terrace rates average over glacial cycles and may hide non-steady behaviour.",
+true,
+false
+],
+[
+"Separating tectonic from non-tectonic shoreline change is uncertain.",
+true,
+false
+],
+[
+"Settlement patterns reflect history, trade and politics, which the benefit proxies capture only partly. All H1 results are associational, not causal.",
+true,
+false
+],
+[
+"Global risk models carry their own uncertainties.",
+true,
+false
+],
+[
+"[Add limitations specific to your results.]",
+false,
+false
+],
+[
+"8. Conclusions",
+false,
+false
+],
+[
+"TBET reframes plate boundaries as zones of quantifiable dynamic equilibrium between land creation and destruction, rather than simply as hazard zones. The TEI provides a dimensionless, reproducible measure of this balance across time scales. The settlement and loss models test whether human use of these zones reflects a trade-off between tectonic benefits and a tectonic tax.",
+false,
+false
+],
+[
+"[Summarise the main quantitative findings in 2–3 sentences.]",
+false,
+false
+],
+[
+"The framework opens three lines of future work:",
+false,
+false
+],
+[
+"A global atlas of TEI for all active coastlines.",
+true,
+false
+],
+[
+"Coupling TEI with sea-level projections for infrastructure planning.",
+true,
+false
+],
+[
+"Extending the analysis to delta systems fed by tectonically active catchments.",
+true,
+false
+],
+[
+"",
+false,
+false
+],
+[
+"Declarations",
+false,
+false
+],
+[
+"CRediT author statement: Khan Tahsin Abrar: conceptualisation, methodology, formal analysis, data curation, writing (original draft, review and editing), visualisation.",
+false,
+false
+],
+[
+"Funding: This research received no specific grant. [Confirm.]",
+false,
+false
+],
+[
+"Competing interests: The author declares no competing interests.",
+false,
+false
+],
+[
+"Data availability: All input datasets are publicly available from the sources listed in Table 1. Derived data and code are available at [Zenodo DOI].",
+false,
+false
+],
+[
+"Declaration of generative AI use: During preparation of this work the author used Claude (Anthropic) to assist with structuring and drafting text. The author reviewed and edited all content and takes full responsibility for the publication. [Elsevier and Springer Nature both require a disclosure like this.]",
+false,
+false
+],
+[
+"Licence of preprint: CC BY 4.0 (Version 1.0, 10 July 2025, superseded by this manuscript).",
+false,
+false
+],
+[
+"",
+false,
+false
+],
+[
+"References",
+false,
+false
+],
+[
+"Avouac, J.-P. (2003). Mountain building, erosion, and the seismic cycle in the Nepal Himalaya. Advances in Geophysics, 46, 1–80.",
+true,
+false
+],
+[
+"Bailey, G. N., & King, G. C. P. (2011). Dynamic landscapes and human dispersal patterns: tectonics, coastlines, and the reconstruction of human habitats. Quaternary Science Reviews, 30, 1533–1553.",
+true,
+false
+],
+[
+"Bilham, R. (1988). Earthquakes and urban growth. Nature, 336, 625–626.",
+true,
+false
+],
+[
+"Bird, P. (2003). An updated digital model of plate boundaries. Geochemistry, Geophysics, Geosystems, 4(3), 1027.",
+true,
+false
+],
+[
+"Cawood, P. A., & Buchan, C. (2007). Linking accretionary orogenesis with supercontinent assembly. Earth-Science Reviews, 82, 217–256.",
+true,
+false
+],
+[
+"Chaussard, E., Wdowinski, S., Cabral-Cano, E., & Amelung, F. (2014). Land subsidence in central Mexico detected by ALOS InSAR time-series. Remote Sensing of Environment, 140, 94–106.",
+true,
+false
+],
+[
+"England, P., & Jackson, J. (2011). Uncharted seismic risk. Nature Geoscience, 4, 348–349.",
+true,
+false
+],
+[
+"Farías, M., Vargas, G., Tassara, A., Carretier, S., Baize, S., Melnick, D., & Bataille, K. (2010). Land-level changes produced by the Mw 8.8 2010 Chilean earthquake. Science, 329, 916.",
+true,
+false
+],
+[
+"Force, E. R. (2008). Tectonic environments of ancient civilizations in the eastern hemisphere. Geoarchaeology, 23(5), 644–653. https://doi.org/10.1002/gea.20235",
+true,
+false
+],
+[
+"Galetzka, J., et al. (2015). Slip pulse and resonance of the Kathmandu basin during the 2015 Gorkha earthquake, Nepal. Science, 349, 1091–1095.",
+true,
+false
+],
+[
+"Geospatial Information Authority of Japan (GSI) (2024). Coastline change caused by the 2024 Noto Peninsula Earthquake detected by ALOS-2 SAR satellite image.",
+true,
+false
+],
+[
+"Goto, H., et al. (2026). [Title: coseismic coastal uplift and active submarine faults, 2024 Noto Peninsula earthquake]. Geomorphology, 493, 110069.",
+true,
+false
+],
+[
+"Grove, T. L., Till, C. B., & Krawczynski, M. J. (2012). The role of H₂O in subduction zone magmatism. Annual Review of Earth and Planetary Sciences, 40, 413–439.",
+true,
+false
+],
+[
+"Imakiire, T., & Koarai, M. (2012). Wide-area land subsidence caused by \"the 2011 Off the Pacific Coast of Tohoku Earthquake\". Soils and Foundations, 52(5), 842–855. https://doi.org/10.1016/j.sandf.2012.11.007",
+true,
+false
+],
+[
+"Jackson, J. (2006). Fatal attraction: living with earthquakes, the growth of villages into megacities, and earthquake vulnerability in the modern world. Philosophical Transactions of the Royal Society A, 364, 1911–1925. https://doi.org/10.1098/rsta.2006.1805",
+true,
+false
+],
+[
+"King, G., & Bailey, G. (2006). Tectonics and human evolution. Antiquity, 80, 265–286.",
+true,
+false
+],
+[
+"Kummu, M., Taka, M., & Guillaume, J. H. A. (2018). Gridded global datasets for Gross Domestic Product and Human Development Index over 1990–2015. Scientific Data, 5, 180004.",
+true,
+false
+],
+[
+"Lavé, J., & Avouac, J.-P. (2001). Fluvial incision and tectonic uplift across the Himalayas of central Nepal. Journal of Geophysical Research, 106(B11), 26561–26591.",
+true,
+false
+],
+[
+"Luijendijk, A., et al. (2018). The state of the world's beaches. Scientific Reports, 8, 6641.",
+true,
+false
+],
+[
+"Moreno, M., Rosenau, M., & Oncken, O. (2010). 2010 Maule earthquake slip correlates with pre-seismic locking of Andean subduction zone. Nature, 467, 198–202.",
+true,
+false
+],
+[
+"Nishimura, T. (2014). Pre-, co-, and post-seismic deformation of the 2011 Tohoku-oki earthquake and its implication to a paradox in short-term and long-term deformation. Journal of Disaster Research, 9(3), 294–302.",
+true,
+false
+],
+[
+"Ozawa, S., et al. (2011). Coseismic and postseismic slip of the 2011 magnitude-9 Tohoku-Oki earthquake. Nature, 475, 373–376.",
+true,
+false
+],
+[
+"Pedoja, K., et al. (2011). Relative sea-level fall since the last interglacial stage: Are coasts uplifting worldwide? Earth-Science Reviews, 108, 1–15. https://doi.org/10.1016/j.earscirev.2011.05.002",
+true,
+false
+],
+[
+"Pedoja, K., et al. (2014). Coastal staircase sequences reflecting sea-level oscillations and tectonic uplift during the Quaternary and Neogene. Earth-Science Reviews, 132, 13–38. https://doi.org/10.1016/j.earscirev.2014.01.007",
+true,
+false
+],
+[
+"Plafker, G., & Savage, J. C. (1970). Mechanism of the Chilean earthquakes of May 21 and 22, 1960. Geological Society of America Bulletin, 81, 1001–1030.",
+true,
+false
+],
+[
+"Silva, V., et al. (2020). Development of a global seismic risk model. Earthquake Spectra, 36(1_suppl), 372–394.",
+true,
+false
+],
+[
+"Small, C., & Naumann, T. (2001). The global distribution of human population and recent volcanism. Environmental Hazards, 3, 93–109.",
+true,
+false
+],
+[
+"Vargas, G., Farías, M., Carretier, S., Tassara, A., Baize, S., & Melnick, D. (2011). Coastal uplift and tsunami effects associated to the 2010 Mw 8.8 Maule earthquake in Central Chile. Andean Geology, 38(1), 219–238.",
+true,
+false
+],
+[
+"Willett, S. D., & Brandon, M. T. (2002). On steady states in mountain belts. Geology, 30, 175–178.",
+true,
+false
+]
+]

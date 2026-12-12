@@ -1,0 +1,15 @@
+Spatial-block CV R2 [full]: [0.66  0.673 0.751 0.725 0.666] mean = 0.695
+Spatial-block CV R2 [no_boundaries]: [0.631 0.644 0.724 0.704 0.639] mean = 0.669
+bio1         0.665
+bio12        0.437
+continent    0.379
+abs_lat      0.168
+elev         0.134
+rugged       0.110
+d_ccb        0.099
+d_river      0.078
+d_sub        0.074
+d_coast      0.073
+d_div        0.047
+d_tf         0.040
+dtype: float64

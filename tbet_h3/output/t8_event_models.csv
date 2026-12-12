@@ -1,0 +1,8 @@
+model,term,coef,se,lo95,hi95,p,n,note
+A1 NB deaths (all events),lgdp,-0.5526,0.2101,-0.9644,-0.1409,0.008526,5059,alpha=16.92
+A2 Logit any death,lgdp,-0.08275,0.1252,-0.3282,0.1627,0.5088,5059,
+A3 Poisson PML deaths,lgdp,-0.5993,0.2107,-1.012,-0.1863,0.004451,5059,
+"A4 NB deaths, + lgdp x magnitude",lgdp:mag_c,-0.3766,0.2439,-0.8545,0.1014,0.1225,5059,
+"A4 NB deaths, + lgdp x magnitude",lgdp,-0.5913,0.2008,-0.9848,-0.1978,0.003227,5059,
+B1 OLS log loss (events with $ loss),lgdp,0.6406,0.1505,0.3455,0.9356,2.087e-05,382,loss-ratio elasticity = coef - 1
+B2 NB deaths (same events),lgdp,-0.8766,0.213,-1.294,-0.4591,3.875e-05,382,

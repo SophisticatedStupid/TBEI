@@ -1,0 +1,6 @@
+quantity,estimate,boot_lo95,boot_hi95,p_one_sided,n_boot
+loss-ratio elasticity (gamma-1),-0.3594,-0.6554,-0.026,,299
+"fatality elasticity, loss events (beta_L)",-0.8766,-1.532,-0.446,,299
+"fatality elasticity, all events (beta)",-0.5526,-0.8843,0.1016,,299
+beta_L - (gamma-1),-0.5172,-1.012,-0.1065,0.01003,299
+beta - (gamma-1),-0.1932,-0.6089,0.6048,0.3645,299

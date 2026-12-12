@@ -1,0 +1,9 @@
+,PC1 (B),PC2,PC3
+andosol,0.533,-0.188,-0.078
+volcano,0.553,0.131,-0.259
+gw_recharge,-0.104,0.639,-0.126
+orographic,0.163,-0.020,0.940
+relief,0.553,0.212,0.030
+harbour,0.144,-0.622,-0.129
+minerals,0.215,0.329,0.095
+variance explained,0.248,0.199,0.144

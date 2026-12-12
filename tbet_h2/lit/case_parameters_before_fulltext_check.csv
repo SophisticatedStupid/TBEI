@@ -1,0 +1,25 @@
+case,site,boundary_type,parameter,low,high,unit,source,verification
+maule,Isla Santa Maria,Subduction,co_1835,2.4,3.0,m,"Wesson et al. 2015 Nat Geosci 8, doi:10.1038/ngeo2468 (FitzRoy 1835 survey)",abstract (USGS publication page)
+maule,Isla Santa Maria,Subduction,inter_1835_2010,-1.5,-1.4,m,"Wesson et al. 2015 (nautical charts 1804/1835/1886, echo sounding, GPS)","abstract (USGS); 'about 1.4 m' (USGS), 'about 1,5 m' (GFZ press release)"
+maule,Isla Santa Maria,Subduction,co_2010,1.5,2.1,m,"Wesson et al. 2015: 'uplifted by 1.8 m'; GFZ release '1.5-2 m'",abstract + press release
+maule,Isla Santa Maria,Subduction,permanent_fraction,0.10,0.20,fraction,"Wesson et al. 2015: '10-20% of the vertical uplift could be permanent'",abstract
+maule,Isla Santa Maria,Subduction,T_rec,175,175,yr,1835 to 2010 interval,historical dates
+tohoku,Oshika Peninsula,Subduction,inter_rate,-6,-4,mm/yr,"Nishimura 2014 J Disaster Res 9(3):294-302: '~5 mm/yr' for ~120 yr (leveling, tide gauge)",full text read
+tohoku,Oshika Peninsula,Subduction,inter_obs_years,120,120,yr,Nishimura 2014,full text read
+tohoku,Oshika Peninsula,Subduction,co_2011,-1.2,-1.0,m,"Nishimura 2014: max 1.2 m on Oshika; -1.00 m at GEONET 05S054 (S-Ishinomaki)",full text read
+tohoku,Oshika Peninsula,Subduction,post_10yr_obs,0.64,0.74,m,"Review in Prog Earth Planet Sci 2023, doi:10.1186/s40645-023-00575-x: ~69 cm after 10 yr (~60% of 1.2 m)",search excerpt only - verify
+tohoku,Oshika Peninsula,Subduction,post_100yr,0.68,1.2,m,"Nishimura 2014 Table 1 (05S054): 50-yr uplift 0.483 m (exp) to 1.00 m (log); log adds ~0.2 m in next 50 yr",full text read
+tohoku,Oshika Peninsula,Subduction,T_rec,600,1000,yr,"Nishimura 2014 citing Minoura & Nakaya 1991: '~800 years'; range is our sensitivity",full text read (range assumed)
+tohoku,Oshika Peninsula,Subduction,lt_rate,0.1,0.5,mm/yr,"Nishimura 2014: 0.1-0.5 mm/yr; terraces 20-62 m over 120 kyr (Ota & Omura 1991)",full text read
+himalaya,High Himalaya (Gorkha rupture),Continental collision,co_2015,-1.0,-0.5,m,"Elliott et al. 2016 Nat Geosci 9:174-180 (~0.6 m subsidence); 3-D InSAR peak -1.0 m",search excerpts only - verify
+himalaya,High Himalaya (Gorkha rupture),Continental collision,inter_rate,5,7,mm/yr,"Grandin et al. 2012 Geology 40:1059-1062: peak uplift 5-7 mm/yr, ~100 km N of MFT",search excerpt only - verify
+himalaya,High Himalaya (Gorkha rupture),Continental collision,post_2yr,0.0,0.07,m,"Wang & Fialko 2018 JGR: up to ~70 mm over ~20 months, downdip edge",search excerpt only - verify
+himalaya,High Himalaya (Gorkha rupture),Continental collision,T_rec,100,500,yr,assumed range (no single accepted recurrence for Gorkha-type events),assumption
+himalaya,Kathmandu basin,Continental collision,co_2015,0.8,1.4,m,"Elliott et al. 2016 (~1 m uplift in Kathmandu basin); ALOS-2 max ~1.4 m",search excerpts only - verify
+himalaya,Kathmandu basin,Continental collision,inter_rate,2,3,mm/yr,"Jackson & Bilham 1994 JGR leveling: 2-3 mm/yr Lesser Himalaya",search excerpt only - verify
+himalaya,Kathmandu basin,Continental collision,T_rec,100,500,yr,assumed range,assumption
+noto,Northern Noto coast,Intraplate reverse (back-arc),co_2024_max,5.2,5.2,m,"Goto et al. (2026) Geomorphology 493:110069: 5.21 m near Cape Saruyama, 2.70 m near Cape Kurasaki",verified in earlier manuscript notes
+noto,Northern Noto coast,Intraplate reverse (back-arc),emerged_area,4.4,4.4,km2,Goto et al. (2026): ~4.4 km2 of seafloor exposed,verified in earlier manuscript notes
+noto,Northern Noto coast,Intraplate reverse (back-arc),shoreline_advance_max,200,200,m,GSI (2024) ALOS-2 SAR: up to ~200 m seaward,verified in earlier manuscript notes
+noto,Northern Noto coast,Intraplate reverse (back-arc),T_rec,2200,2200,yr,"Malatesta et al. 2025 GRL doi:10.1029/2025GL116602: 'crude recurrence interval estimate of around 2.2 kyr'",search excerpt only - verify
+noto,Northern Noto coast,Intraplate reverse (back-arc),holocene_terraces,7,7,m,"Shishikura et al. 2020 (via Malatesta 2025 / GSJ): three Holocene terrace levels up to 7 m",search excerpt only - verify

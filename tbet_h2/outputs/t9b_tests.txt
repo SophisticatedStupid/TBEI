@@ -1,0 +1,5 @@
+Spearman rho (convergent sites, rate vs distance to boundary) = -0.243, p = 0.0013, n = 173
+Mann-Whitney one-sided (rate Subduction > interior): p = 2.677e-30
+Mann-Whitney one-sided (rate Continental collision > interior): p = 2.574e-11
+Mann-Whitney one-sided (rate Transform > interior): p = 8.391e-07
+Mann-Whitney one-sided (rate Divergent / rift > interior): p = 2.05e-12

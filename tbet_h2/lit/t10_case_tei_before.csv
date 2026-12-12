@@ -1,0 +1,14 @@
+case,site,boundary_type,window,window_years,tei_med,tei_lo,tei_hi,net_m_med,gross_m_med,note
+maule,Isla Santa Maria,Subduction,"Interseismic decade (any 10 yr, 1835-2010)",10,-1.0,-1.0,-1.0,-0.08282435152282575,0.08282435152282575,interseismic subsidence only
+maule,Isla Santa Maria,Subduction,Observed cycle 1835-2010 (interseismic + 2010 event),175,0.10821884958206118,0.019055351341933348,0.1853906209231334,0.35175710028928064,3.2513964544889085,postseismic after 1835 is inside the interseismic term
+maule,Isla Santa Maria,Subduction,Observed cycle 1835 event + 1835-2010 interseismic,175,0.30113605667906,0.24438562693662652,0.35249191546337943,1.2516291264037056,4.150524397435008,alternative cycle boundaries
+maule,Isla Santa Maria,Subduction,Millennial (permanent fraction 10-20%),1e3-1e4,0.08111569912923525,0.053948834438895886,0.1096485004527687,0.26784038046255104,3.3327371004476407,TEI = f/(2-f) when a fraction f of coseismic uplift is permanent
+tohoku,Oshika Peninsula,Subduction,Pre-2011 decade (2000-2010),10,-1.0,-1.0,-1.0,-0.05009751479216954,0.05009751479216954,interseismic subsidence only
+tohoku,Oshika Peninsula,Subduction,Observed century 1891-2021 (120 yr interseismic + 2011 + 10 yr postseismic),130,-0.42289862885277374,-0.4738126400716263,-0.3667049617827262,-1.0118390744912058,2.3908511024679777,all phases observed
+tohoku,Oshika Peninsula,Subduction,"Full cycle, constant interseismic subsidence (Ikeda et al. 2012 model)",600-1000,-0.6887783621511612,-0.7860086117225167,-0.5646137452349691,-4.113126856026713,6.0010920417099465,contradicts the geological record (net subsidence of several metres per cycle)
+tohoku,Oshika Peninsula,Subduction,Full cycle constrained by marine terraces (upper bound on |TEI|),600-1000,0.0965128121006453,0.036187090758448955,0.16733502291588218,0.2357315861389786,2.4411673173214243,interseismic treated as one net term; any uplift-then-subsidence history lowers TEI further
+himalaya,High Himalaya (Gorkha rupture),Continental collision,Interseismic decade,10,1.0,1.0,1.0,0.060120186410903075,0.060120186410903075,uplift only
+himalaya,High Himalaya (Gorkha rupture),Continental collision,Full cycle (recurrence 100-500 yr assumed),100-500,0.41148680595160014,-0.08287387349846308,0.67103542893004,1.0618322243529812,2.562486832639229,tectonic terms only; erosion not included
+himalaya,Kathmandu basin,Continental collision,Full cycle (recurrence 100-500 yr assumed),100-500,1.0,1.0,1.0,1.8415577093689786,1.8415577093689786,both phases uplift; balance is with erosion and sediment loss
+noto,Northern Noto coast,Intraplate reverse (back-arc),"2024 event, vertical (coastal sites)",event,1.0,1.0,1.0,5.2,5.2,coastal sites uplifted only (max 5.2 m)
+noto,Northern Noto coast,Intraplate reverse (back-arc),"2024 event, areal (TEI_A; A- assumed ~0)",event,1.0,1.0,1.0,4.4,4.4,4.4 km2 emerged; no tectonic land loss documented on the uplifted coast

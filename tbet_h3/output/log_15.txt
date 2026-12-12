@@ -1,0 +1,33 @@
+event sample: 5,059 events in 99 countries; 673 fatal; 1,532,447 deaths
+                                  model        term   coef     se   lo95   hi95      p     n                              note
+0             A1 NB deaths (all events)        lgdp -0.553  0.210 -0.964 -0.141  0.009  5059                       alpha=16.92
+1                    A2 Logit any death        lgdp -0.083  0.125 -0.328  0.163  0.509  5059                                  
+2                 A3 Poisson PML deaths        lgdp -0.599  0.211 -1.012 -0.186  0.004  5059                                  
+3      A4 NB deaths, + lgdp x magnitude  lgdp:mag_c -0.377  0.244 -0.855  0.101  0.123  5059                                  
+4      A4 NB deaths, + lgdp x magnitude        lgdp -0.591  0.201 -0.985 -0.198  0.003  5059                                  
+5  B1 OLS log loss (events with $ loss)        lgdp  0.641  0.151  0.346  0.936  0.000   382  loss-ratio elasticity = coef - 1
+6            B2 NB deaths (same events)        lgdp -0.877  0.213 -1.294 -0.459  0.000   382                                  
+                                    quantity  estimate  boot_lo95  boot_hi95  p_one_sided  n_boot
+0            loss-ratio elasticity (gamma-1)    -0.359     -0.655     -0.026          NaN     299
+1  fatality elasticity, loss events (beta_L)    -0.877     -1.532     -0.446          NaN     299
+2     fatality elasticity, all events (beta)    -0.553     -0.884      0.102          NaN     299
+3                         beta_L - (gamma-1)    -0.517     -1.012     -0.106        0.010     299
+4                           beta - (gamma-1)    -0.193     -0.609      0.605        0.365     299
+                                          model     term   coef     se   lo95   hi95      p     n                              note
+0                                     Main (A1)     lgdp -0.553  0.210 -0.964 -0.141  0.009  5059                                  
+1                      Drop 10 deadliest events     lgdp -0.540  0.194 -0.920 -0.160  0.005  5049                                  
+2                           Drop tsunami events     lgdp -0.580  0.236 -1.043 -0.117  0.014  4563                                  
+3    Shaking deaths only (no tsunami/secondary)     lgdp -0.532  0.228 -0.978 -0.086  0.019  5059                                  
+4                                1990-2023 only     lgdp -0.482  0.217 -0.908 -0.057  0.026  3039                                  
+5                       Continent fixed effects     lgdp -0.474  0.296 -1.054  0.106  0.109  5059                                  
+6                 Exposure within 0-100 km only     lgdp -0.616  0.177 -0.963 -0.269  0.001  5059                                  
+7                     Drop Maddison-spliced GDP     lgdp -0.479  0.250 -0.969  0.011  0.055  4658                                  
+8   1997-2023, + government effectiveness (WGI)     lgdp -0.479  0.360 -1.184  0.227  0.184  2270                                  
+9   1997-2023, + government effectiveness (WGI)  gov_eff  0.083  0.489 -0.874  1.041  0.865  2270                                  
+10         1997-2023, without WGI (same events)     lgdp -0.423  0.282 -0.974  0.129  0.133  2270                                  
+11                       Loss, 1997-2023, + WGI     lgdp  1.307  0.570  0.190  2.424  0.022   178  loss-ratio elasticity = coef - 1
+12                       Loss, 1997-2023, + WGI  gov_eff -0.572  0.671 -1.888  0.743  0.394   178                                  
+                                       model  term  coef     se   lo95   hi95      p     n note
+0  S1 Logit: $ loss reported | event in NCEI  lgdp  0.26  0.121  0.024  0.497  0.031  1218     
+NCEI-listed events in sample: 1218, $ loss reported for 382
+ratio of predicted death rate $1k vs $30k: 6.550288947959027
