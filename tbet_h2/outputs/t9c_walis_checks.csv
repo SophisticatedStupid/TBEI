@@ -1,0 +1,26 @@
+spec,setting,n_sites,median,ci_lo,ci_hi,pct_gt_0.1,pct_lt_-0.1,p_wilcoxon_vs_0
+Main (as Table 6),Subduction,135,0.2081,0.1826,0.2478,88.89,0,1.226e-23
+Main (as Table 6),Continental collision,38,0.2061,0.05941,0.3543,63.16,0,4.995e-06
+Main (as Table 6),Transform,24,0.03659,-0.01243,0.1439,37.5,0,0.01378
+Main (as Table 6),Divergent / rift,30,0.1837,0.1354,0.2686,73.33,0,3.148e-07
+Main (as Table 6),Plate interior / passive (>300 km),75,-0.04307,-0.08386,-0.02692,4,36,7.859e-08
+GMSL fixed at 5 m,Subduction,135,0.2286,0.2041,0.2694,91.85,0,8.775e-24
+GMSL fixed at 5 m,Continental collision,38,0.2267,0.06539,0.3673,63.16,0,2.02e-07
+GMSL fixed at 5 m,Transform,24,0.05694,0.008245,0.1634,41.67,0,0.0008287
+GMSL fixed at 5 m,Divergent / rift,30,0.2047,0.1494,0.2891,76.67,0,2.608e-08
+GMSL fixed at 5 m,Plate interior / passive (>300 km),75,-0.02265,-0.06514,-0.01355,6.667,34.67,5.94e-05
+GMSL fixed at 10 m,Subduction,135,0.1878,0.1624,0.2292,84.44,0,2.273e-23
+GMSL fixed at 10 m,Continental collision,38,0.1859,0.02457,0.3268,63.16,0,2.24e-05
+GMSL fixed at 10 m,Transform,24,0.01612,-0.03257,0.1226,37.5,0,0.1034
+GMSL fixed at 10 m,Divergent / rift,30,0.1639,0.1149,0.2483,66.67,0,8.326e-07
+GMSL fixed at 10 m,Plate interior / passive (>300 km),75,-0.06347,-0.1041,-0.04743,2.667,40,9.342e-10
+Sites poleward of 50° dropped,Subduction,135,0.2081,0.1826,0.2478,88.89,0,1.226e-23
+Sites poleward of 50° dropped,Continental collision,38,0.2061,0.05941,0.3432,63.16,0,4.995e-06
+Sites poleward of 50° dropped,Transform,22,0.04111,-0.01246,0.1521,40.91,0,0.01558
+Sites poleward of 50° dropped,Divergent / rift,30,0.1837,0.1354,0.2686,73.33,0,3.148e-07
+Sites poleward of 50° dropped,Plate interior / passive (>300 km),51,-0.02243,-0.03837,-0.01682,5.882,15.69,0.004643
+Drill-core indicators dropped,Subduction,135,0.2081,0.1826,0.2478,88.89,0,1.226e-23
+Drill-core indicators dropped,Continental collision,38,0.2061,0.05941,0.3543,63.16,0,4.995e-06
+Drill-core indicators dropped,Transform,24,0.03659,-0.008334,0.1439,37.5,0,0.01378
+Drill-core indicators dropped,Divergent / rift,30,0.1837,0.1354,0.2686,73.33,0,3.148e-07
+Drill-core indicators dropped,Plate interior / passive (>300 km),68,-0.03765,-0.04954,-0.02243,4.412,29.41,2.948e-06

@@ -1,0 +1,4 @@
+lb_class,n_sites,median_rate,res_geo,res_full,pga,deaths,py,damage,gdp_y,excess_pct,excess_full_pct,tau_m,tau_pct
+Net-destructive (< −0.1 mm/yr),26,-0.2054,1.835,1.815,0.003942,858.9,1.988e+09,1.897e+10,6.129e+13,526.3,514,0.04321,0.03095
+Near balance (±0.1 mm/yr),96,-0.01421,0.9058,0.8574,0.0774,9932,4.177e+09,6.694e+10,9.362e+13,147.4,135.7,0.2378,0.0715
+Net-creative (> +0.1 mm/yr),178,0.2487,1.126,1.246,0.5318,2.404e+05,1.036e+10,9.17e+11,2.558e+14,208.4,247.8,2.32,0.3585

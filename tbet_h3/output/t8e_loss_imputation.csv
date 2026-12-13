@@ -1,0 +1,5 @@
+sample,events,countries,loss_ratio_elasticity,lr_lo,lr_hi,fatality_elasticity,fe_lo,fe_hi,difference,d_lo,d_hi,p_one_sided,n_boot
+Reported dollar losses only (as Table 9),382,63,-0.3594,-0.6551,-0.04271,-0.8766,-1.55,-0.4231,-0.5172,-1.042,-0.1029,0.01333,300
+Imputed: class median,993,86,-0.7436,-0.9306,-0.4901,-0.777,-1.082,-0.272,-0.03342,-0.4594,0.4884,0.4833,300
+Imputed: class 25th percentile,993,86,-0.6969,-0.9074,-0.4232,-0.777,-1.13,-0.2904,-0.08011,-0.5115,0.3764,0.4267,300
+Imputed: class 75th percentile,993,86,-0.7929,-1.013,-0.5696,-0.777,-1.149,-0.2734,0.01588,-0.4503,0.5279,0.6333,300

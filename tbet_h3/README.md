@@ -18,8 +18,10 @@ Note: the 2026 WGI bulk file is on a Â±50 scale although its metadata describe Â
 ```
 python 13_build_events.py      # event table: exposure rings, country, GDP, WGI, NCEI match
 python 14_tax_by_boundary.py   # GEM PGA on grid; deaths/losses spread to cells; Table 7; country totals
-python 15_event_models.py      # NB / OLS event models, H3 contrast bootstrap, robustness, Figure 5 (fig6_*.png)
-python 16_country_models.py    # country PPML hazard x income, WGI, Figure 6 (fig7_*.png)
+python 15_event_models.py      # NB / OLS event models, H3 contrast bootstrap, robustness
+python 15b_loss_imputation.py  # H3 contrast with unreported losses imputed from NCEI damage classes (~10 min)
+python 16_country_models.py    # country PPML hazard x income, WGI
+python 16b_figures.py          # final Figure 5 (fig6_*.png) and Figure 6 (fig7_*.png)
 python 17_write_h3.py          # -> ../TBET_Data_and_Analysis_H3.docx
 ```
 Run time is about 5 minutes in total; 15 takes ~3.5 min because of the 300-draw country bootstrap.
@@ -29,5 +31,6 @@ Run time is about 5 minutes in total; 15 takes ~3.5 min because of the 300-draw 
 - `t8_event_models.csv`, `t8b_h3_contrast.csv`: Table 8
 - `t8c_event_robustness.csv`: Table S3
 - `t8d_loss_reporting.csv`: loss-reporting selection check
+- `t8e_loss_imputation.csv`: H3 contrast with imputed losses (Table S3b)
 - `t9_country_models.csv`, `t9b_country_contrast.csv`, `country_tax_table.csv`: Table 9
 - `fig6_partial_dependence.png` (manuscript Figure 5), `fig7_country_tax.png` (manuscript Figure 6)

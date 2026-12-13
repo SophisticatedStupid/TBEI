@@ -91,7 +91,7 @@ ax.text(3, 36, "Land-creating (green) and land-destroying (red) processes at a c
         fontsize=10.5, va="top")
 
 # ======================================================================= (b) land level through cycles
-T, co, inter = 175.0, 1.8, -1.47              # Isla Santa María-like cycle (TEI_v ~ +0.1)
+T, co, inter = 175.0, 1.8, -1.45              # Isla Santa María-like cycle (TEI_v ~ +0.1)
 lt = (co + inter) / T * 1000                   # long-term rate implied, mm/yr
 t, z, steps = [], [], []
 level = 0.0
@@ -111,9 +111,9 @@ bx.plot([0, 4 * T], [0, 4 * (co + inter)], color=GREEN, lw=1.2, ls="--",
 for x, z0, z1 in steps:
     bx.annotate("", xy=(x, z1), xytext=(x, z0), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.4))
 bx.axvspan(T + 100, T + 110, ymin=0.0, ymax=0.55, color=RED, alpha=0.18, lw=0)
-bx.text(T + 105, -2.0, "a decade between earthquakes:\nTEI_v = −1", ha="center", va="top", fontsize=8.5, color=RED)
+bx.text(T + 105, -2.0, "a decade between earthquakes:\nTEI$_v$ = −1", ha="center", va="top", fontsize=8.5, color=RED)
 bx.annotate("", xy=(T, 2.35), xytext=(2 * T, 2.35), arrowprops=dict(arrowstyle="<->", color="0.15", lw=1.2))
-bx.text(1.5 * T, 2.45, "one seismic cycle: net +0.33 m against 3.3 m of gross motion, TEI_v ≈ +0.1",
+bx.text(1.5 * T, 2.45, f"one seismic cycle: net +{co + inter:.2f} m against {co - inter:.1f} m of gross motion, TEI$_v$ ≈ +{(co + inter) / (co - inter):.1f}",
         ha="center", va="bottom", fontsize=8.5, color="0.15")
 bx.annotate("", xy=(0, 3.25), xytext=(4 * T, 3.25), arrowprops=dict(arrowstyle="<->", color=GREEN, lw=1.2))
 bx.text(2 * T, 3.35, "many cycles (10⁴–10⁵ yr): the permanent residual accumulates, so the coast is net-creative",
@@ -127,5 +127,5 @@ bx.legend(loc="lower right", frameon=False, fontsize=8.5)
 bx.text(-0.06, 1.08, "b", transform=bx.transAxes, fontsize=14, weight="bold", va="top")
 bx.text(-0.035, 1.08, "Vertical motion of a coastal point through repeated seismic cycles: interseismic subsidence, "
         "coseismic uplift (arrows), small permanent residual", transform=bx.transAxes, fontsize=10.5, va="top")
-fig.savefig("E:/TBEI/fig1_tbet_concept.png", dpi=250, bbox_inches="tight")
+fig.savefig(__import__("pathlib").Path(__file__).resolve().parent / "fig1_tbet_concept.png", dpi=250, bbox_inches="tight")
 print("saved")

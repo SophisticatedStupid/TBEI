@@ -90,7 +90,7 @@ plt.tight_layout(); plt.savefig(OUT / "fig5a_longterm_rates_by_setting.png", dpi
 
 # Map
 fig, ax = plt.subplots(figsize=(10, 4.8))
-cols = {"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#30638e"}
+cols = {"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#7b3294"}   # as tbet_h1/tbet_common.COLORS
 for k in GROUPS:
     ax.scatter(bp[k][:, 1], bp[k][:, 0], s=0.2, c=cols[k], rasterized=True, linewidths=0)
 sc = ax.scatter(site.lon, site.lat, c=site.rate.clip(-1, 2), cmap="RdBu_r", vmin=-1, vmax=2, s=18, edgecolors="k", linewidths=0.3)

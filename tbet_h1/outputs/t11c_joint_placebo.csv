@@ -1,0 +1,5 @@
+boundary,real_mean_coef_0_200,pct_diff,placebo_mean,placebo_sd,n,p_two_sided,p_holm
+Subduction / oceanic convergent,-0.6485,-47.72,-0.01363,0.3325,200,0.04975,0.199
+Continental collision,0.6093,83.92,0.02225,0.4094,200,0.1294,0.199
+Transform,-0.6588,-48.25,0.002821,0.3381,200,0.0597,0.199
+Divergent / rift,0.7556,112.9,0.0192,0.3415,200,0.04975,0.199

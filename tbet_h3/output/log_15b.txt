@@ -1,0 +1,13 @@
+observed real loss by NCEI damage class (2015 US$ M):
+                0.25    0.50     0.75
+damage_class                         
+1.0             0.83    1.46     2.42
+2.0             2.38    5.55    11.65
+3.0            12.85   26.12    48.44
+4.0           112.21  413.06  2761.43
+events with a dollar loss: 382; NCEI-listed with a damage class but no dollar figure: 611
+                                     sample  events  countries  loss_ratio_elasticity  lr_lo  lr_hi  fatality_elasticity  fe_lo  fe_hi  difference   d_lo   d_hi  p_one_sided  n_boot
+0  Reported dollar losses only (as Table 9)     382         63                 -0.359 -0.655 -0.043               -0.877 -1.550 -0.423      -0.517 -1.042 -0.103        0.013     300
+1                     Imputed: class median     993         86                 -0.744 -0.931 -0.490               -0.777 -1.082 -0.272      -0.033 -0.459  0.488        0.483     300
+2            Imputed: class 25th percentile     993         86                 -0.697 -0.907 -0.423               -0.777 -1.130 -0.290      -0.080 -0.511  0.376        0.427     300
+3            Imputed: class 75th percentile     993         86                 -0.793 -1.013 -0.570               -0.777 -1.149 -0.273       0.016 -0.450  0.528        0.633     300

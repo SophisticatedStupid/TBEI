@@ -3,7 +3,7 @@
 Components (each standardised over the model sample, then combined by PCA):
   andosol    mean SoilGrids 2.0 WRB Andosol probability (%), from the VRT overviews
   volcano    proximity to Holocene volcanoes: -log(1 + distance km), Smithsonian GVP
-  gw_recharge  WHYMAP groundwater recharge class (1 very low .. 5 very high), BGR
+  gw_recharge  WHYMAP groundwater recharge class (1 very low .. 5 very high; HYGEO2 units digit), BGR
   orographic log annual precipitation minus its mean within ~150 km (wetter than surroundings)
   relief     elevation range within a 5 x 5 cell window (~80 km), m
   harbour    coastline indentation: Natural Earth 1:10m coastline length within 25 km / 50 km
@@ -74,12 +74,15 @@ if HAVE_GW:
     print("WHYMAP shapefiles:", [s.name for s in shp])
     gw = gpd.read_file([s for s in shp if s.name == "whymap_GW_aquifers_v1_poly.shp"][0]).to_crs(4326)
     print("WHYMAP columns:", gw.columns.tolist())
-    code_col = ["HYGEO2"]
-    print("WHYMAP code column guess:", code_col, gw[code_col[0]].value_counts().head(20).to_dict() if code_col else "")
-    code = pd.to_numeric(gw[code_col[0]], errors="coerce")
-    # WHYMAP GWR legend (HYGEO2): tens = hydrogeology (1 major basin, 2 complex, 3 local/shallow),
-    # units = recharge (1 very high >300 mm/a ... 5 very low <2 mm/a); 88 = ice
-    rech = np.where((code >= 11) & (code <= 35), 6 - (code % 10), np.nan)
+    code = pd.to_numeric(gw["HYGEO2"], errors="coerce")
+    print("WHYMAP HYGEO2 codes:", code.value_counts().sort_index().to_dict())
+    # WHYMAP GWR legend (HYGEO2; BGR map service whymap_gwr, layer 11): tens = hydrogeology (1 major groundwater
+    # basin, 2 complex structures, 3 local and shallow aquifers), units = recharge class, increasing with recharge:
+    # 11 very low (< 2 mm/a), 12 low (2-20), 13 medium (20-100), 14 high (100-300), 15 very high (> 300);
+    # 22 low-very low ... 25 very high; 33 medium-very low (< 100), 34 very high-high (> 100); 88 = ice.
+    # Recharge score = units digit (1 very low ... 5 very high); 0 outside mapped aquifers.
+    # (Corrected: an earlier version reversed this order, scoring 11 as very high.)
+    rech = np.where((code >= 11) & (code <= 35), code % 10, np.nan)
     gwr = rasterize(((geom, v) for geom, v in zip(gw.geometry, rech) if np.isfinite(v) and geom is not None),
                     out_shape=(H, W), transform=T, fill=0, dtype="float32")
     out["gw_recharge"] = gwr[rr, cc]

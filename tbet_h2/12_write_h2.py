@@ -50,6 +50,11 @@ f2 = lambda v: f"{v:.2f}"; f0 = lambda v: f"{v:.0f}"
 c = lambda site_, w: cases[(cases.site == site_) & (cases.window.str.startswith(w))].iloc[0]
 R = lambda g, k: rates.loc[g, k]
 SUB, CCB, TF, DIV, INT = "Subduction", "Continental collision", "Transform", "Divergent / rift", "Plate interior / passive (>300 km)"
+chk = pd.read_csv(OUT / "t9c_walis_checks.csv")                       # from 10b_walis_checks.py
+K = lambda spec, g, k: chk[(chk.spec == spec) & (chk.setting == g)].iloc[0][k]
+subs = site[(site.setting == INT) & (site.rate < -0.1)]
+ns_sea = subs.nation.isin(["Netherlands", "Germany", "Denmark", "Belgium"]).sum()
+max_ccb = site[site.setting == CCB].rate.max()
 
 d.add_heading("TBET: Data, Methods and Results for H2 (Tectonic Equilibrium Index by boundary type)", 0)
 P("Drop-in text for Section 4.3, Section 5.3 and the numbers in Sections 6.1–6.4 of the manuscript. Long-term rates come "
@@ -89,17 +94,23 @@ P("The sums run over the phases inside a chosen time window. TEI_v is −1 when 
 # ---------------------------------------------------------------- results long-term
 d.add_heading("5.3 Tectonic Equilibrium Index by boundary type (H2)", 2)
 d.add_heading("5.3.1 Long-term net vertical motion", 3)
-P(f"Since the last interglacial, coasts near every type of plate boundary have risen relative to sea level, while plate "
-  f"interiors have not (Table 5; Figure 4a). The median rate is +{R(SUB, 'median_rate_mm_yr'):.2f} mm/yr near subduction "
+P(f"Since the last interglacial, coasts near subduction, collision and rift boundaries have risen relative to sea level, "
+  f"transform coasts only slightly, and intraplate coasts not at all (Table 5; Figure 4a). The median rate is +{R(SUB, 'median_rate_mm_yr'):.2f} mm/yr near subduction "
   f"zones ({R(SUB, 'n_sites'):.0f} sites; 95% CI {R(SUB, 'ci_lo'):.2f}–{R(SUB, 'ci_hi'):.2f}), "
   f"+{R(CCB, 'median_rate_mm_yr'):.2f} near collision boundaries ({R(CCB, 'n_sites'):.0f} sites) and "
   f"+{R(DIV, 'median_rate_mm_yr'):.2f} near divergent and rift boundaries ({R(DIV, 'n_sites'):.0f} sites), against "
   f"{R(INT, 'median_rate_mm_yr'):+.2f} mm/yr in plate interiors ({R(INT, 'n_sites'):.0f} sites). Of subduction-zone sites, "
   f"{R(SUB, 'pct_sites_uplift_gt_0.1'):.0f}% rise faster than 0.1 mm/yr, compared with {R(INT, 'pct_sites_uplift_gt_0.1'):.0f}% "
-  f"of interior sites. Each boundary group exceeds the interior (Mann–Whitney p < 10⁻⁶).")
+  f"of interior sites. Each boundary group exceeds the interior (Mann–Whitney p < 10⁻⁶), and the subduction, collision "
+  f"and rift medians also exceed zero on their own (Wilcoxon p < 0.001). Because every rate shares one last-interglacial "
+  f"global sea level, the 5–10 m GMSL range moves all medians together: with GMSL fixed at 5 m and at 10 m the "
+  f"subduction median is +{K('GMSL fixed at 5 m', SUB, 'median'):.2f} and +{K('GMSL fixed at 10 m', SUB, 'median'):.2f} "
+  f"mm/yr.")
 P(f"Transform boundaries have the lowest rates of the four boundary types, with a median of "
   f"+{R(TF, 'median_rate_mm_yr'):.2f} mm/yr (95% CI {R(TF, 'ci_lo'):.2f}–{R(TF, 'ci_hi'):.2f}). Only "
-  f"{R(TF, 'pct_sites_uplift_gt_0.1'):.0f}% of their sites exceed 0.1 mm/yr, as H2 predicts for strike-slip margins. "
+  f"{R(TF, 'pct_sites_uplift_gt_0.1'):.0f}% of their sites exceed 0.1 mm/yr, as H2 predicts for strike-slip margins, "
+  f"and at the upper GMSL bound their median ({K('GMSL fixed at 10 m', TF, 'median'):+.2f} mm/yr) is not distinguishable "
+  f"from zero (Wilcoxon p = {K('GMSL fixed at 10 m', TF, 'p_wilcoxon_vs_0'):.2f}). "
   f"Near convergent boundaries, uplift declines with distance from the boundary (Spearman ρ = {rho:.2f}, p = {rho_p:.3f}, "
   f"n = 173 sites).")
 P("These long-term rates are small. At +0.2 mm/yr a coast gains about 0.2 m per thousand years, far less than the metre-scale "
@@ -107,10 +118,12 @@ P("These long-term rates are small. At +0.2 mm/yr a coast gains about 0.2 m per 
   "residual of much larger gross motions.")
 P("Two biases need stating. First, last-interglacial indicators near plate boundaries are almost all raised terraces and "
   "reefs, because drowned ones are rarely reached. No boundary-zone site in WALIS has a rate below −0.1 mm/yr, whereas "
-  f"{R(INT, 'pct_sites_subsid_lt_-0.1'):.0f}% of interior sites do, most of them in boreholes in the subsiding North Sea basin. "
+  f"{R(INT, 'pct_sites_subsid_lt_-0.1'):.0f}% of interior sites do, {ns_sea} of these {len(subs)} on the subsiding "
+  f"southern North Sea coast. "
   "The boundary medians are therefore upper bounds on net creation, and the comparison is partly between preservation "
   "settings. Second, glacial isostatic adjustment is not removed. It mainly affects high-latitude and peripheral-bulge "
-  "sites, which are concentrated in the interior class.", italic=False)
+  f"sites, which are concentrated in the interior class: dropping sites poleward of 50° moves the interior median to "
+  f"{K('Sites poleward of 50° dropped', INT, 'median'):+.2f} mm/yr and leaves the boundary medians unchanged.", italic=False)
 P("Table 5. Long-term vertical rates since MIS 5e by tectonic setting (WALIS v1.0).", bold=True, size=10)
 tt = rates.reset_index()
 table(tt, ["setting", "n_sites", "n_indicators", "median_rate_mm_yr", "ci_lo", "ci_hi", "p25", "p75",
@@ -127,30 +140,41 @@ fig(OUT / "fig5a_longterm_rates_by_setting.png",
 # ---------------------------------------------------------------- results cycle
 d.add_heading("5.3.2 Seismic-cycle TEI at case-study sites", 3)
 sm1, sm2, smf = c("Isla Santa Maria", "Observed cycle 1835-2010 (inter"), c("Isla Santa Maria", "Observed cycle 1835 event"), c("Isla Santa Maria", "Millennial")
-o1, o2, o3, o4 = (c("Oshika Peninsula", w) for w in ["Pre-2011", "Observed century", "Full cycle, constant", "Full cycle constrained"])
+o1, o2, o3, o4 = (c("Oshika Peninsula", w) for w in ["Pre-2011", "Observed century", "Full cycle, constant", "Full-cycle scenario"])
 hh, kt = c("High Himalaya (Gorkha rupture)", "Full cycle"), c("Kathmandu basin", "Full cycle")
 P("Table 6 and Figure 4b give TEI_v for each site and window. Three results stand out.")
 P(f"First, the index depends strongly on the time window. Any interseismic decade at Isla Santa María or the Oshika Peninsula "
   f"gives TEI_v = −1, because the coast only subsides. At Oshika, the observed century from 1891 to 2021 still gives "
   f"{o2.tei_med:.2f} ({o2.tei_lo:.2f} to {o2.tei_hi:.2f}). That window covers 120 years of subsidence at ~5 mm/yr, the 2011 "
   f"coseismic drop and the first decade of postseismic recovery, a net loss of about {abs(o2.net_m_med):.1f} m.")
-P(f"Second, over a full subduction cycle both margins are close to equilibrium and slightly net-creative. At Isla Santa María, "
-  f"where Wesson et al. (2015) reconstructed the whole 1835–2010 cycle from nautical charts and GPS, the interseismic "
-  f"subsidence of ~1.4 m and the 2010 uplift of ~1.8 m give TEI_v = {sm1.tei_med:+.2f} ({sm1.tei_lo:+.2f} to {sm1.tei_hi:+.2f}). "
-  f"An independent estimate from the geological record agrees. If 10–20% of coseismic uplift is permanent, TEI_v = f/(2 − f) = "
-  f"{smf.tei_med:+.2f} ({smf.tei_lo:+.2f} to {smf.tei_hi:+.2f}). At Oshika the century of geodetic subsidence cannot represent "
-  f"the whole cycle. If it did, each ~800-year cycle would lose ~{abs(o3.net_m_med):.0f} m (TEI_v = {o3.tei_med:.2f}), which "
-  f"contradicts the 20–62 m of terrace uplift since the last interglacial (Nishimura, 2014). Constraining the cycle with the "
-  f"terrace rate (0.1–0.5 mm/yr) gives an upper bound of TEI_v = {o4.tei_med:+.2f} ({o4.tei_lo:+.2f} to {o4.tei_hi:+.2f}), "
-  f"almost the same as at Santa María.")
+P(f"Second, over the one fully observed subduction cycle the coast is close to balance and slightly net-creative. At "
+  f"Isla Santa María, where Wesson et al. (2015) reconstructed the 1835–2010 cycle from nautical charts and GPS, the "
+  f"interseismic subsidence of ~1.4–1.5 m and the 2010 uplift of ~1.8 m give TEI_v = {sm1.tei_med:+.2f} "
+  f"({sm1.tei_lo:+.2f} to {sm1.tei_hi:+.2f}). Where the cycle is cut matters: starting it with the 1835 uplift instead of "
+  f"ending it with the 2010 uplift gives {sm2.tei_med:+.2f} ({sm2.tei_lo:+.2f} to {sm2.tei_hi:+.2f}). If 10–20% of "
+  f"coseismic uplift is permanent, as Wesson et al. (2015) estimate, TEI_v = f/(2 − f) = {smf.tei_med:+.2f} "
+  f"({smf.tei_lo:+.2f} to {smf.tei_hi:+.2f}), consistent with the observed cycle though not independent of it. At Oshika "
+  f"no full cycle has been observed, and the century of geodetic subsidence cannot represent one. If it did, each "
+  f"~800-year cycle would lose ~{abs(o3.net_m_med):.0f} m (TEI_v = {o3.tei_med:.2f}), which contradicts the 20–62 m of "
+  f"terrace uplift since the last interglacial (Nishimura, 2014). A scenario in which the cycle is forced to match the "
+  f"terrace rate (0.1–0.5 mm/yr) gives TEI_v = {o4.tei_med:+.2f} ({o4.tei_lo:+.2f} to {o4.tei_hi:+.2f}); this value "
+  f"follows from the imposed long-term rate and is not an observation.")
 P(f"Third, collision zones are net-creative even within a single cycle. In the High Himalaya, interseismic uplift of "
   f"5–7 mm/yr outweighs the ~0.6 m coseismic subsidence of 2015 (Elliott et al., 2016) whenever great earthquakes recur less "
   f"often than about once a century, giving "
   f"TEI_v = {hh.tei_med:+.2f} ({hh.tei_lo:+.2f} to {hh.tei_hi:+.2f}) for recurrences of 100–500 years. Around Kathmandu both phases "
-  f"raise the land (TEI_v = +1). Here the tectonic gain is balanced not by subsidence but by erosion, the steady state described "
+  f"raise the land (TEI_v = +1). A net of {kt.net_m_med:.1f} m per 100–500-year cycle would imply "
+  f"{1000 * kt.net_m_med / 500:.0f}–{1000 * kt.net_m_med / 100:.0f} mm/yr of permanent uplift, far above the fastest "
+  f"long-term rate at any collision-zone coast in WALIS ({max_ccb:.1f} mm/yr). Most of this uplift must therefore be "
+  f"elastic or measured relative to a subsiding reference, and the Kathmandu value shows the limit of a phase-sum index "
+  f"rather than real net creation. Here the tectonic gain is balanced not by subsidence but by erosion, the steady state described "
   f"by Lavé and Avouac (2001) and Willett and Brandon (2002). A tectonic-only TEI therefore overstates net creation in collision "
   f"belts. The 2024 Noto event is the extreme case, with TEI_v = TEI_A = +1 along the uplifted coast: about 4.4 km² of new land "
   f"and no documented tectonic land loss.")
+P(f"What the cycle values test needs stating. If most deformation is elastic, a small permanent fraction f forces a small "
+  f"index over one cycle, TEI_v = f/(2 − f). The cycle values therefore measure f rather than independently confirm "
+  f"balance. The testable content of H2 is the sign of long-term change by boundary type (Section 5.3.1) and how strongly "
+  f"the sign depends on the window, which the case sites document.")
 P("Table 6. TEI_v by site and time window (median and 95% interval of 10,000 Monte Carlo draws).", bold=True, size=10)
 ct = cases.copy()
 table(ct, ["site", "boundary_type", "window", "tei_med", "tei_lo", "tei_hi", "net_m_med", "gross_m_med"],
@@ -163,11 +187,13 @@ fig(OUT / "fig5b_case_tei_by_window.png",
     "continental collision; grey: intraplate reverse faulting (Noto).", 16)
 
 d.add_heading("5.3.3 What the H2 results mean for TBET", 3)
-P("H2 is supported in its time-scale form. Over a single subduction-zone seismic cycle the two best-documented coasts are "
-  "close to equilibrium (TEI_v ≈ +0.1), even though decadal and centennial windows at the same sites range from −1 to −0.4. "
-  "Over 10⁵ years, coasts near all boundary types are net-creative at a few tenths of a millimetre per year. Transform "
-  "margins are the closest to zero, and plate interiors show no net creation. Collision belts depart from the prediction: "
-  "they are net-creative in tectonic terms even over one cycle, and their equilibrium is between uplift and erosion. The "
+P("H2 is supported in its time-scale form, within narrow evidence. The one fully observed subduction cycle is close to "
+  "balance (TEI_v = +0.11, or +0.30 with the alternative cycle cut), while decadal and centennial windows at the same and "
+  "a second subduction site range from −1 to −0.4. Over 10⁵ years, coasts near subduction, collision and rift boundaries "
+  "are net-creative at a few tenths of a millimetre per year. Transform margins are the closest to zero, and intraplate "
+  "coasts show no net creation. Collision belts depart from the prediction: "
+  "they appear net-creative in tectonic terms even over one cycle, although much of that uplift is elastic, and their "
+  "long-term equilibrium is between uplift and erosion. The "
   "evidence for transform boundaries is long-term only. No transform site with full-cycle vertical data was analysed.")
 
 # ---------------------------------------------------------------- case-study insertions
@@ -175,11 +201,11 @@ d.add_heading("Numbers for Section 6 (case studies)", 2)
 bullets([
     f"6.1 Central Chile — replace '[Insert computed TEI_v ...]' with: At Isla Santa María the island rose 2.4–3 m in 1835, "
     f"subsided ~1.4 m over the next 175 years and rose ~1.8 m in 2010 (Wesson et al., 2015). The 1835–2010 cycle gives "
-    f"TEI_v = {sm1.tei_med:+.2f} ({sm1.tei_lo:+.2f} to {sm1.tei_hi:+.2f}), matching the {smf.tei_med:+.2f} implied by the 10–20% of "
-    f"uplift that is permanent.",
+    f"TEI_v = {sm1.tei_med:+.2f} ({sm1.tei_lo:+.2f} to {sm1.tei_hi:+.2f}), or {sm2.tei_med:+.2f} if the cycle is taken to start "
+    f"with the 1835 uplift, consistent with the {smf.tei_med:+.2f} implied by the 10–20% of uplift that is permanent.",
     f"6.2 Northeast Japan — add: TEI_v at Oshika is −1 for the pre-2011 decade, {o2.tei_med:.2f} for 1891–2021, and at most "
-    f"{o4.tei_med:+.2f} over a full cycle constrained by marine terraces. About 0.69 m of the 1.2 m coseismic subsidence was "
-    f"recovered in the first ten years (Shibazaki, 2023).",
+    f"{o4.tei_med:+.2f} in a full-cycle scenario forced to match the marine-terrace rate. About 0.69 m of the up to 1.2 m of "
+    f"coseismic subsidence on the peninsula was recovered in the first ten years (Shibazaki, 2023).",
     "6.3 Noto 2024 — keep TEI_A ≈ +1. Add that Holocene terraces up to ~7 m record earlier events of this kind and a crude "
     "recurrence of ~2.2 kyr (Malatesta et al., 2025).",
     f"6.4 Himalaya — add: the tectonic cycle index is {hh.tei_med:+.2f} in the High Himalaya and +1 at Kathmandu; equilibrium is "
@@ -195,6 +221,9 @@ bullets([
     "Seismic-cycle TEI is computed for four sites. Recurrence intervals for the Himalayan case are assumed (100–500 yr), and "
     "three inputs rest on abstracts only: the Santa María displacements (Wesson et al., 2015), the Lesser Himalaya uplift "
     "rate (Jackson & Bilham, 1994) and the emerged area at Noto (Goto et al., 2026) (Table S2).",
+    "Only one subduction cycle (Isla Santa María) has been observed in full, and its TEI_v depends on where the cycle is "
+    "cut (+0.11 or +0.30). The full-cycle value at Oshika is a scenario constrained by the terrace rate, not an "
+    "observation.",
     "TEI_v treats each phase as one number per site. Within-phase reversals, such as early interseismic uplift followed by "
     "late subsidence (Nishimura, 2014), would add gross motion and push TEI toward 0. Our values are therefore upper bounds "
     "on |TEI|.",

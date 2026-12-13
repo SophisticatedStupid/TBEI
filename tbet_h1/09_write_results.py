@@ -26,6 +26,13 @@ apath = pd.read_csv(OUTD / "t10b_a_path.csv")
 bcoef = pd.read_csv(OUTD / "t10c_benefit_coefs.csv")
 cshare = pd.read_csv(OUTD / "t10d_component_shares.csv").set_index("component")
 pca = pd.read_csv(OUTD / "t9_benefit_pca.csv", index_col=0)
+cfe = pd.read_csv(OUTD / "t11_country_fe.csv")
+csz = pd.read_csv(OUTD / "t11b_cluster_size.csv")
+jpl = pd.read_csv(OUTD / "t11c_joint_placebo.csv").set_index("boundary")
+oro = pd.read_csv(OUTD / "t11d_orogen.csv")
+NICE = {"andosol": "Andosol share", "volcano": "Volcano proximity", "gw_recharge": "Groundwater recharge",
+        "orographic": "Orographic wetness", "relief": "Relief", "harbour": "Coastline indentation",
+        "minerals": "Mineral deposits"}
 msum = dict(l.split(": R2 ") for l in (OUTD / "h1_mediation_summary.txt").read_text().strip().splitlines())
 moran = float(summ.split("Moran's I of residuals")[1].split(":")[1].split(",")[0])
 
@@ -147,7 +154,7 @@ P("Here g indexes the four boundary groups and b the four distance bands. f(clim
   "clustered on 5° × 5° blocks (1,142 clusters) to allow for spatial dependence within blocks. Residual spatial "
   "autocorrelation is measured by Moran's I on a 50,000-cell random sample with 8-nearest-neighbour row-standardised weights.")
 P("As a non-linear check, a gradient-boosted tree model (LightGBM; 600 trees, learning rate 0.05, 63 leaves) predicts y "
-  "from the four continuous boundary distances and the same controls. It is evaluated by five-fold spatial-block "
+  "(Ke et al., 2017) from the four continuous boundary distances and the same controls. It is evaluated by five-fold spatial-block "
   "cross-validation (folds grouped by 5° block) and compared with an identical model without the boundary distances. "
   "SHAP values (Lundberg & Lee, 2017) for a 20,000-cell sample show how each boundary distance shifts predictions.")
 
@@ -184,10 +191,18 @@ bullets([
     "near Beijing, Shanghai and Nanjing; (B) without every PB2002 step that lies inside one of Bird's 13 orogens, where "
     "the plate-boundary geometry is least certain.",
     "Merged convergent class: subduction and collision combined into one 'any convergent' distance.",
+    "Country fixed effects: the model with country instead of continent fixed effects (within-country estimator), so "
+    "that every band effect compares cells inside the same country.",
+    "Larger clusters: standard errors clustered on 10° and 20° blocks (373 and 122 clusters), which remain valid under "
+    "stronger spatial dependence (Bester et al., 2011).",
+    "Diffuse deformation: an indicator for cells inside Bird's (2003) orogens, the zones up to about 1,000 km wide in "
+    "which deformation is distributed and a boundary line is least meaningful, added to the controls.",
     "Placebo test: the whole PB2002 network rotated by 200 uniformly random rotations on the sphere, which preserves "
     "its length, shape and internal geometry but moves it to random positions. The model is refitted for each rotation on "
     "a fixed random sample of 100,000 cells. The one-sided p-value is the share of rotations whose coefficient is at "
-    "least as large as the real one, (k + 1)/(n + 1).",
+    "least as large as the real one, (k + 1)/(n + 1). To limit multiple testing, each boundary type is also tested "
+    "once, using the mean of its 0–50, 50–100 and 100–200 km coefficients, with a two-sided p-value and a Holm "
+    "correction across the four types.",
 ])
 d.add_heading("4.7 Code and reproducibility", 2)
 P("All analysis is in Python 3.13 (NumPy, pandas, GeoPandas, rasterio, scikit-learn, statsmodels, LightGBM, SHAP, "
@@ -227,11 +242,10 @@ table(tt, ["year", "boundary", "within_km", "pop_millions", "pop_share_pct", "la
       header=["Year", "Boundary type", "Within (km)", "Population (M)", "% of world pop.", "% of land", "Concentration ratio"])
 P("Concentration ratio = % of population ÷ % of land area; values above 1 mean more people than area alone predicts. "
   "Land area excludes Antarctica and cells south of 60° S. 'Any convergent' = subduction or collision.", italic=True, size=9)
-fig(OUTD / "fig2a_map_density_boundaries.png",
-    "Figure 2a. Population density in 2020 (GHS-POP R2023A aggregated to 10′) and PB2002 plate boundaries coloured by type.")
-fig(OUTD / "fig2b_density_vs_distance.png",
-    "Figure 2b. Mean population density in 2020 against distance to the nearest boundary of each type (25 km bins). "
-    "Each curve is computed separately, so a cell contributes to all four curves. The dashed line is the global land mean.", 13)
+fig(OUTD / "fig2_density_boundaries.png",
+    "Figure 2. (a) Population density in 2020 (GHS-POP R2023A aggregated to 10′) and PB2002 plate boundaries coloured "
+    "by type. (b) Mean population density in 2020 against distance to the nearest boundary of each type (25 km bins). "
+    "Each curve is computed separately, so a cell contributes to all four curves. The dashed line is the global land mean.")
 
 # ------------------------------------------------------------------ results 5.2
 d.add_heading("5.2 Settlement model (H1)", 2)
@@ -274,7 +288,9 @@ P(f"The gradient-boosted model reaches a mean spatial-block cross-validated R² 
   f"rivers ({shap_imp['d_river']:.3f}) and to the coast ({shap_imp['d_coast']:.3f}). The SHAP dependence curves (Figure S2) "
   f"reproduce the OLS pattern. Collision proximity raises predicted density out to about 350 km. Subduction proximity "
   f"lowers it within about 150 km and is neutral to slightly positive at 200–400 km. Transform proximity lowers it slightly "
-  f"within about 300 km, and the rift effect is small and confined to the first 150 km.")
+  f"within about 300 km, and the rift effect is small and confined to the first 150 km. The non-linear model therefore "
+  f"agrees with OLS on the sign of every boundary effect, but gives a much smaller rift effect: the size of the rift "
+  f"excess depends on the linear functional form and should be read with that caveat.")
 fig(OUTD / "fig4_shap_distance.png",
     "Figure S2. SHAP dependence of predicted log population density on distance to each boundary type (LightGBM, "
     "20,000-cell sample). Points are cells; the red line is the median in 50 km bins. Values above zero raise predicted density.")
@@ -288,7 +304,24 @@ P(f"The pattern is stable across specifications (Table 4). With 1975 population 
   f"of cells moves no estimate by more than five percentage points. Leaving out one continent at a time never changes the sign of "
   f"a collision, rift or transform estimate. The largest change comes from dropping Asia, which reduces the collision effect at 50–100 km to "
   f"+{lp[('Asia', CCB, '50-100')]:.0f}% and the rift effect at 0–50 km to +{lp[('Asia', DIV, '0-50')]:.0f}%. Dropping Asia also turns the 50–100 km subduction "
-  f"estimate from {row(t2, SUB, '50-100').pct_diff:.0f}% to {lp[('Asia', SUB, '50-100')]:+.0f}%, so the subduction deficit rests largely on Asian margins.")
+  f"estimate from {row(t2, SUB, '50-100').pct_diff:.0f}% to {lp[('Asia', SUB, '50-100')]:+.0f}%, so the subduction deficit rests largely on Asian margins. Without Asia the collision effect at 0–50 km "
+  f"(+{lp[('Asia', CCB, '0-50')]:.0f}%) is no longer significant (p = {loco.set_index(['dropped', 'boundary', 'band_km']).p[('Asia', CCB, '0-50')]:.2f}), "
+  f"so the near-field collision excess is mainly an Asian, and above all a Himalayan, pattern.")
+cf = lambda b, band: cfe[(cfe.boundary == b) & (cfe.band_km == band)].iloc[0]
+cz = lambda deg, b, band: csz[(csz.cluster_deg == deg) & (csz.boundary == b) & (csz.band_km == band)].iloc[0]
+P(f"The collision and rift effects are not a contrast between countries. With country instead of continent fixed "
+  f"effects, so that cells are compared only with cells in the same country, the collision effect is "
+  f"{cf(CCB, '0-50').pct_diff:+.0f}% at 0–50 km (95% CI {cf(CCB, '0-50').pct_lo:.0f} to {cf(CCB, '0-50').pct_hi:.0f}%) and "
+  f"{cf(CCB, '50-100').pct_diff:+.0f}% at 50–100 km, and the rift effect {cf(DIV, '0-50').pct_diff:+.0f}% at 0–50 km "
+  f"({cf(DIV, '0-50').pct_lo:.0f} to {cf(DIV, '0-50').pct_hi:.0f}%), about three-quarters of the main estimates; the "
+  f"transform deficit remains ({cf(TF, '0-50').pct_diff:+.0f}% at 0–50 km) and the subduction deficit shrinks to "
+  f"{cf(SUB, '0-50').pct_diff:+.0f}% at 0–50 km (p = {cf(SUB, '0-50').p:.2f}). With standard errors clustered on 20° "
+  f"blocks ({int(cz(20, CCB, '0-50').n_clusters)} clusters) the collision effects at 0–50, 50–100 and 100–200 km keep "
+  f"p = {cz(20, CCB, '0-50').p:.3f}, {cz(20, CCB, '50-100').p:.3f} and {cz(20, CCB, '100-200').p:.3f}, and the rift and "
+  f"transform effects p ≤ {max(cz(20, b, band).p for b in (DIV, TF) for band in ('0-50', '50-100', '100-200')):.3f}. "
+  f"Being inside one of Bird's diffuse-deformation orogens, by contrast, carries no settlement excess "
+  f"({oro.pct_diff.iloc[1]:+.0f}%, 95% CI {oro.pct_lo.iloc[1]:.0f} to {oro.pct_hi.iloc[1]:.0f}%, p = {oro.p.iloc[1]:.2f}, "
+  f"with the band terms in the model): the excess is tied to the boundary fronts, not to broad deforming regions.")
 P(f"Part of the effect comes from boundaries whose tectonic status is debated. PB2002's Amur and Yangtze plate "
   f"boundaries pass within about 40 km of Beijing, Shanghai and Nanjing, and China alone holds 296 "
   f"million of the 638 million people within 100 km of a divergent or rift boundary. Removing them lowers the collision effect at 50–100 km "
@@ -334,7 +367,13 @@ P(f"The rotation placebo is a much stricter test than the clustered standard err
   f"100–200 km (p = {pc(CCB, '100-200').p_one_sided:.2f}). In the opposite direction, the transform deficit is "
   f"unusual for a random network (lower-tail p = {pc(TF, '0-50').p_lower:.3f}–{pc(TF, '200-500').p_lower:.3f} across bands), "
   f"and so is the subduction deficit at 0–100 km (lower-tail p = {pc(SUB, '0-50').p_lower:.3f} and "
-  f"{pc(SUB, '50-100').p_lower:.3f}).")
+  f"{pc(SUB, '50-100').p_lower:.3f}). These band-level tests are many, and none would survive a correction for "
+  f"testing sixteen coefficients. Tested once per boundary type, using the mean of the three nearest bands, the "
+  f"two-sided placebo p-values are {jpl.loc[DIV, 'p_two_sided']:.3f} for rifts, {jpl.loc[SUB, 'p_two_sided']:.3f} for "
+  f"subduction, {jpl.loc[TF, 'p_two_sided']:.3f} for transforms and {jpl.loc[CCB, 'p_two_sided']:.3f} for collision "
+  f"boundaries, and {jpl.p_holm.min():.2f} or more after Holm correction across the four types. Against randomly "
+  f"placed networks, then, no single boundary type stands out conclusively; the evidence for H1 is the consistency of "
+  f"sign and gradient across bands, specifications and countries rather than any one significant coefficient.")
 P("Table S1. Placebo test (200 random rotations of the PB2002 network; 100,000-cell sample; unclustered OLS). "
   "p (upper) tests for an effect larger than chance; p (lower) tests for one smaller than chance.", bold=True, size=10)
 table(pl, ["boundary", "band_km", "real_coef", "placebo_mean", "placebo_sd", "placebo_p95", "p_one_sided", "p_lower"],
@@ -367,19 +406,27 @@ P(f"Entering the seven components separately (M2) raises R² from {r2_0:.3f} to 
   f"{100 * max(mr(DIV, b).share_M2 for b in ['0-50', '50-100', '100-200']):.0f}% across the three nearest bands, with "
   f"intervals that include zero. "
   f"Entered one at a time (Table S5), the collision share is carried mainly by relief ({100 * cshare.loc['relief', 'share_ccb_0_50']:.0f}% "
-  f"at 0–50 km; density rises {100 * (np.exp(zc.loc['z_relief', 'coef']) - 1):.0f}% per SD of relief). Smaller parts come from "
+  f"at 0–50 km; density rises {100 * (np.exp(cshare.loc['relief', 'coef_density']) - 1):.0f}% per SD of relief). Smaller parts come from "
   f"mineral deposits ({100 * cshare.loc['minerals', 'share_ccb_50_100']:.0f}% at 50–100 km) and coastline indentation "
   f"({100 * cshare.loc['harbour', 'share_ccb_50_100']:.0f}%). The rift share is carried mainly by mineral deposits "
   f"({100 * cshare.loc['minerals', 'share_div_0_50']:.0f}% at 0–50 km).")
-P(f"Four benefits proposed in the draft carry nothing. Once climate is fixed, density is unrelated or slightly "
-  f"negatively related to volcanic soils ({zc.loc['z_andosol', 'coef']:+.3f} per SD, p = {zc.loc['z_andosol', 'p']:.2f}), "
-  f"volcano proximity ({zc.loc['z_volcano', 'coef']:+.3f}, p = {zc.loc['z_volcano', 'p']:.2f}), orographic wetness "
-  f"({zc.loc['z_orographic', 'coef']:+.3f}, p < 0.001) and groundwater recharge "
-f"({zc.loc['z_gw_recharge', 'coef']:+.3f}, p = {zc.loc['z_gw_recharge', 'p']:.2f}). Coastline indentation enters with "
-  f"a negative sign ({zc.loc['z_harbour', 'coef']:+.3f}). Its 'mediation' of the collision effect reflects the straighter "
-  f"coasts of collision zones, not harbour benefits: embayed coasts such as fjords are sparsely settled. The tectonic "
-  f"benefit that best explains settlement near collision boundaries is therefore the range front itself, where relief "
-  f"meets the plain, rather than volcanic soils or water supply.")
+sig = lambda t: f"p < 0.001" if zc.loc[t, "p"] < 0.001 else f"p = {zc.loc[t, 'p']:.2f}"
+assert all(zc.loc[t, "p"] < 0.001 for t in ("z_gw_recharge", "z_relief", "z_minerals")), "wording assumes p < 0.001"
+assert zc.loc["z_andosol", "coef"] < 0.05 and zc.loc["z_volcano", "coef"] < 0.05 and zc.loc["z_orographic", "coef"] < 0
+P(f"With climate fixed, three proposed benefits are unrelated or negatively related to density: volcanic soils "
+  f"({zc.loc['z_andosol', 'coef']:+.3f} per SD, {sig('z_andosol')}), volcano proximity "
+  f"({zc.loc['z_volcano', 'coef']:+.3f}, {sig('z_volcano')}) and orographic wetness "
+  f"({zc.loc['z_orographic', 'coef']:+.3f}, {sig('z_orographic')}). Groundwater recharge, relief and mineral deposits "
+  f"raise it ({zc.loc['z_gw_recharge', 'coef']:+.3f}, {zc.loc['z_relief', 'coef']:+.3f} and "
+  f"{zc.loc['z_minerals', 'coef']:+.3f} per SD, all p < 0.001), "
+  f"but groundwater is only modestly higher near collision boundaries "
+  f"({ap('z_gw_recharge', CCB, '50-100').coef_sd:+.2f} SD at 50–100 km) and carries "
+  f"{100 * cshare.loc['gw_recharge', 'share_ccb_50_100']:.0f}% of the collision effect there. Coastline "
+  f"indentation enters with a negative sign ({zc.loc['z_harbour', 'coef']:+.3f}). Its 'mediation' of the collision "
+  f"effect reflects the straighter coasts of collision zones, not harbour benefits: embayed coasts such as fjords are "
+  f"sparsely settled. The benefit that best explains settlement near collision boundaries is therefore the range front "
+  f"itself, where relief meets the plain. Because relief also partly defines a collision range front, its share is "
+  f"an upper bound on what a separable benefit carries.")
 P("Table 3b. Mediation of the H1 band effects by tectonic benefits. % difference in density vs. > 500 km in the H1 model "
   "(M0), with B (M1) and with the seven benefit components (M2). Share carried = (β_M0 − β_Mk)/β_M0, with 95% "
   "intervals from a 1,000-draw 5° block bootstrap. Shares are only meaningful where the M0 effect is clearly non-zero.",
@@ -397,11 +444,13 @@ fig(OUTD / "fig5_mediation.png",
 P("Table S4. Principal-component loadings of the seven standardised benefit proxies (585,546 model cells).",
   bold=True, size=10)
 pt = pca.reset_index().rename(columns={"index": "component"})
+pt["component"] = pt.component.map(lambda v: NICE.get(v, v.capitalize()))
 table(pt, ["component", "PC1 (B)", "PC2", "PC3"], fmt={"PC1 (B)": f3, "PC2": f3, "PC3": f3},
       header=["Proxy", "PC1 (B)", "PC2", "PC3"])
 P("Table S5. Each benefit proxy entered alone: its coefficient on log density (per SD) and the share of the collision "
   "and rift band effects it absorbs (point estimates).", bold=True, size=10)
 cs = cshare.reset_index()
+cs["component"] = cs.component.map(NICE)
 table(cs, ["component", "coef_density", "p", "share_ccb_0_50", "share_ccb_50_100", "share_ccb_100_200",
            "share_div_0_50", "share_div_50_100"],
       fmt={"coef_density": f3, "p": pfmt, **{k: (lambda v: f"{100 * v:.0f}%") for k in
@@ -411,9 +460,10 @@ table(cs, ["component", "coef_density", "p", "share_ccb_0_50", "share_ccb_50_100
 
 d.add_heading("5.2.2 What the H1 results mean for TBET", 3)
 P("H1 is partly supported. Population density is higher than climate, terrain and coastal access predict near "
-  "continental collision boundaries and rifts. The rift effect passes every test, although part of it rests on contested "
-  "microplate boundaries in eastern China. The collision effect is large and robust across specifications, but against "
-  "the rotation placebo it is significant only at 50–100 km. It should be reported as suggestive at other distances. H1 "
+  "continental collision boundaries and rifts, and the excess survives country fixed effects and large-block "
+  "clustering. Three cautions limit it. Against randomly rotated boundary networks no boundary type is conclusively "
+  "different after correction for multiple tests. The collision excess is mainly Asian. Part of the rift effect "
+  "rests on contested microplate boundaries in eastern China, and its size depends on the linear model. H1 "
   "is not supported for subduction or transform boundaries, where density is lower than expected. Once climate, coast and "
   "terrain are held fixed, people are not more concentrated near subduction zones than elsewhere. Their apparent concentration "
   "there is explained by the coastal, temperate and well-watered settings that subduction margins occupy.")
@@ -422,8 +472,8 @@ P("Of the 787 million people within 100 km of a collision boundary, most live al
   "Japan, Myanmar and Taiwan. This is the pattern Jackson (2006) described as a 'fatal attraction' to range fronts, and it "
   "is consistent with Force's (2008) association of early civilisations with the southern Eurasian margin. Whether the "
   "excess is carried by measurable tectonic benefits is answered only in part (Section 5.2.1). Relief, mineral deposits "
-  "and coastal form absorb about a seventh to a fifth of the collision excess, while volcanic soils and groundwater "
-  "absorb none. Most of the excess therefore remains unexplained by the benefits we can measure globally. All results "
+  "and coastal form absorb about a sixth to a quarter of the collision excess, while volcanic soils absorb none and "
+  "groundwater, although it raises density, carries almost none of it. Most of the excess therefore remains unexplained by the benefits we can measure globally. All results "
   "are associational.")
 
 d.add_heading("Abstract sentence (replaces the placeholder)", 2)
@@ -464,6 +514,13 @@ d.add_heading("References to add", 2)
 for ref in [
     "Fick, S. E., & Hijmans, R. J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. "
     "International Journal of Climatology, 37(12), 4302–4315.",
+    "Bester, C. A., Conley, T. G., & Hansen, C. B. (2011). Inference with dependent data using cluster covariance "
+    "estimators. Journal of Econometrics, 165(2), 137–151. https://doi.org/10.1016/j.jeconom.2011.01.007",
+    "Henderson, J. V., Squires, T., Storeygard, A., & Weil, D. (2018). The global distribution of economic activity: "
+    "nature, history, and the role of trade. Quarterly Journal of Economics, 133(1), 357–406. "
+    "https://doi.org/10.1093/qje/qjx030",
+    "Small, C., & Cohen, J. E. (2004). Continental physiography, climate, and the global distribution of human "
+    "population. Current Anthropology, 45(2), 269–277. https://doi.org/10.1086/382255",
     "Ke, G., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. Advances in Neural Information "
     "Processing Systems, 30.",
     "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural "

@@ -1,0 +1,50 @@
+cells 585,546; countries 216
+country FE: within R2 0.164, clusters 1142
+                           boundary  band_km   coef     se  pct_diff  pct_lo   pct_hi      p
+0   Subduction / oceanic convergent     0-50 -0.406  0.197   -33.358 -54.696   -1.969  0.039
+1   Subduction / oceanic convergent   50-100 -0.294  0.183   -25.447 -47.932    6.748  0.109
+2   Subduction / oceanic convergent  100-200 -0.142  0.156   -13.236 -36.031   17.681  0.361
+3   Subduction / oceanic convergent  200-500  0.146  0.115    15.741  -7.677   45.099  0.205
+4             Continental collision     0-50  0.602  0.198    82.557  23.860  169.070  0.002
+5             Continental collision   50-100  0.649  0.160    91.409  39.757  162.149  0.000
+6             Continental collision  100-200  0.379  0.134    46.114  12.419   89.909  0.005
+7             Continental collision  200-500  0.017  0.086     1.708 -14.002   20.288  0.843
+8                         Transform     0-50 -0.455  0.143   -36.545 -52.061  -16.007  0.001
+9                         Transform   50-100 -0.380  0.128   -31.592 -46.747  -12.126  0.003
+10                        Transform  100-200 -0.328  0.104   -27.948 -41.248  -11.635  0.002
+11                        Transform  200-500 -0.234  0.067   -20.881 -30.646   -9.740  0.000
+12                 Divergent / rift     0-50  0.673  0.137    96.021  49.821  156.468  0.000
+13                 Divergent / rift   50-100  0.629  0.114    87.599  50.067  134.518  0.000
+14                 Divergent / rift  100-200  0.495  0.095    64.020  36.120   97.638  0.000
+15                 Divergent / rift  200-500  0.224  0.062    25.099  10.690   41.383  0.000
+clusters 5 deg: 1142
+clusters 10 deg: 373
+clusters 20 deg: 122
+cluster_deg                                 5      10     20
+boundary                        band_km                     
+Subduction / oceanic convergent 0-50     0.001  0.004  0.011
+                                50-100   0.003  0.020  0.065
+                                100-200  0.066  0.189  0.284
+                                200-500  0.738  0.803  0.844
+Continental collision           0-50     0.002  0.011  0.024
+                                50-100   0.000  0.001  0.004
+                                100-200  0.001  0.013  0.031
+                                200-500  0.210  0.349  0.335
+Transform                       0-50     0.000  0.000  0.000
+                                50-100   0.000  0.001  0.002
+                                100-200  0.000  0.002  0.004
+                                200-500  0.001  0.007  0.010
+Divergent / rift                0-50     0.000  0.000  0.000
+                                50-100   0.000  0.000  0.000
+                                100-200  0.000  0.000  0.000
+                                200-500  0.001  0.008  0.004
+                          boundary  real_mean_coef_0_200  pct_diff  placebo_mean  placebo_sd    n  p_two_sided  p_holm
+0  Subduction / oceanic convergent                -0.648   -47.715        -0.014       0.332  200        0.050   0.199
+1            Continental collision                 0.609    83.917         0.022       0.409  200        0.129   0.199
+2                        Transform                -0.659   -48.254         0.003       0.338  200        0.060   0.199
+3                 Divergent / rift                 0.756   112.889         0.019       0.341  200        0.050   0.199
+orogens: 13; model cells inside: 104,118 (17.8%); population inside: 1,785 M
+                                      model  pct_diff  pct_lo  pct_hi      p          clusters
+0                   controls + continent FE    -7.097  -31.17  25.396  0.630  10-degree blocks
+1  controls + continent FE + boundary bands    -8.799  -32.24  22.751  0.543  10-degree blocks
+population by orogen (M): {'Persia-Tibet-Burma': 1277.0, 'Alps': 191.0, 'Philippines': 111.0, 'New Hebrides-Fiji': 86.0, 'Gorda-California-Nevada': 52.0, 'Peru': 30.0, 'Puna-Sierras Pampeanas': 25.0, 'Ninety East-Sumatra': 12.0, 'Alaska-Yukon': 1.0, 'Laptev Sea': 0.0, 'western Aleutians': 0.0}

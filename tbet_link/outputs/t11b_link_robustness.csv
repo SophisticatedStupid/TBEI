@@ -1,0 +1,101 @@
+spec,test,outcome,statistic,n_sites,est,lo95,hi95,n_boot,p_boot
+R = 25 km,L1,Settlement excess beyond geography (H1 controls-only residual),rho,300,-0.1372,-0.3081,0.1338,2000,0.3085
+R = 25 km,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,300,-0.2819,-0.4834,0.008915,2000,0.0545
+R = 25 km,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,300,-0.1035,-0.282,0.167,2000,0.4775
+R = 25 km,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,300,-0.2637,-0.4593,0.02841,2000,0.0785
+R = 25 km,L3,Seismic hazard (population-weighted PGA),rho,300,0.6004,0.3319,0.7631,2000,0.0004998
+R = 25 km,L3,Seismic hazard (population-weighted PGA),rho_within,300,0.214,-0.008172,0.3924,2000,0.0595
+R = 25 km,L4,Fatality tax τᵐ (deaths per person-year),rho,300,0.503,0.2904,0.6888,2000,0.0004998
+R = 25 km,L4,Fatality tax τᵐ (deaths per person-year),rho_within,300,0.2181,0.059,0.349,2000,0.0055
+R = 25 km,L5,Economic tax τ (recorded loss per unit GDP),rho,300,0.4164,0.2011,0.6187,2000,0.0015
+R = 25 km,L5,Economic tax τ (recorded loss per unit GDP),rho_within,300,0.1675,0.007951,0.3033,2000,0.0425
+R = 100 km,L1,Settlement excess beyond geography (H1 controls-only residual),rho,301,-0.147,-0.3728,0.2106,2000,0.3875
+R = 100 km,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,301,-0.3549,-0.594,-0.01694,2000,0.0425
+R = 100 km,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,301,-0.1032,-0.3308,0.2236,2000,0.5165
+R = 100 km,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,301,-0.3231,-0.5629,-0.02305,2000,0.0295
+R = 100 km,L3,Seismic hazard (population-weighted PGA),rho,301,0.5924,0.3022,0.7595,2000,0.0004998
+R = 100 km,L3,Seismic hazard (population-weighted PGA),rho_within,301,0.2052,-0.05171,0.4072,2000,0.1265
+R = 100 km,L4,Fatality tax τᵐ (deaths per person-year),rho,301,0.549,0.3391,0.7091,2000,0.0004998
+R = 100 km,L4,Fatality tax τᵐ (deaths per person-year),rho_within,301,0.2312,0.1031,0.3559,2000,0.0004998
+R = 100 km,L5,Economic tax τ (recorded loss per unit GDP),rho,301,0.5058,0.2768,0.6707,2000,0.0004998
+R = 100 km,L5,Economic tax τ (recorded loss per unit GDP),rho_within,301,0.232,0.0782,0.3677,2000,0.0065
+Sites poleward of 50° dropped (GIA),L1,Settlement excess beyond geography (H1 controls-only residual),rho,276,-0.1018,-0.3158,0.2091,2000,0.4645
+Sites poleward of 50° dropped (GIA),L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,276,-0.2897,-0.4881,0.03083,2000,0.0615
+Sites poleward of 50° dropped (GIA),L2,Settlement excess beyond boundary proximity (full H1 residual),rho,276,-0.06191,-0.2648,0.2516,2000,0.6795
+Sites poleward of 50° dropped (GIA),L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,276,-0.2596,-0.4479,0.02693,2000,0.0855
+Sites poleward of 50° dropped (GIA),L3,Seismic hazard (population-weighted PGA),rho,276,0.4995,0.2408,0.6695,2000,0.0015
+Sites poleward of 50° dropped (GIA),L3,Seismic hazard (population-weighted PGA),rho_within,276,0.2011,-0.04578,0.3937,2000,0.1105
+Sites poleward of 50° dropped (GIA),L4,Fatality tax τᵐ (deaths per person-year),rho,276,0.4535,0.2679,0.6332,2000,0.0004998
+Sites poleward of 50° dropped (GIA),L4,Fatality tax τᵐ (deaths per person-year),rho_within,276,0.2165,0.07536,0.3525,2000,0.0035
+Sites poleward of 50° dropped (GIA),L5,Economic tax τ (recorded loss per unit GDP),rho,276,0.3927,0.1887,0.5858,2000,0.0004998
+Sites poleward of 50° dropped (GIA),L5,Economic tax τ (recorded loss per unit GDP),rho_within,276,0.1926,0.06004,0.3081,2000,0.0115
+Plate-interior sites dropped,L1,Settlement excess beyond geography (H1 controls-only residual),rho,226,-0.2325,-0.4003,0.05007,2000,0.0955
+Plate-interior sites dropped,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,226,-0.3042,-0.4827,-0.06158,2000,0.0175
+Plate-interior sites dropped,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,226,-0.2014,-0.3746,0.0942,2000,0.1645
+Plate-interior sites dropped,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,226,-0.2778,-0.4353,-0.03472,2000,0.0225
+Plate-interior sites dropped,L3,Seismic hazard (population-weighted PGA),rho,226,0.211,-0.009579,0.4978,2000,0.0625
+Plate-interior sites dropped,L3,Seismic hazard (population-weighted PGA),rho_within,226,0.1633,-0.08566,0.4285,2000,0.2395
+Plate-interior sites dropped,L4,Fatality tax τᵐ (deaths per person-year),rho,226,0.2636,0.08452,0.4789,2000,0.0045
+Plate-interior sites dropped,L4,Fatality tax τᵐ (deaths per person-year),rho_within,226,0.1881,0.06671,0.332,2000,0.0035
+Plate-interior sites dropped,L5,Economic tax τ (recorded loss per unit GDP),rho,226,0.271,0.1334,0.4525,2000,0.0004998
+Plate-interior sites dropped,L5,Economic tax τ (recorded loss per unit GDP),rho_within,226,0.1833,0.06231,0.3112,2000,0.0065
+Conservative rate (indicator lower 95% bound),L1,Settlement excess beyond geography (H1 controls-only residual),rho,300,0.01797,-0.2063,0.2597,2000,0.8345
+Conservative rate (indicator lower 95% bound),L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,300,-0.01812,-0.2799,0.1723,2000,0.8315
+Conservative rate (indicator lower 95% bound),L2,Settlement excess beyond boundary proximity (full H1 residual),rho,300,0.05391,-0.1674,0.2919,2000,0.6535
+Conservative rate (indicator lower 95% bound),L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,300,-0.004223,-0.2488,0.179,2000,0.8855
+Conservative rate (indicator lower 95% bound),L3,Seismic hazard (population-weighted PGA),rho,300,0.6232,0.3887,0.7696,2000,0.0004998
+Conservative rate (indicator lower 95% bound),L3,Seismic hazard (population-weighted PGA),rho_within,300,0.2557,0.08634,0.3648,2000,0.0035
+Conservative rate (indicator lower 95% bound),L4,Fatality tax τᵐ (deaths per person-year),rho,300,0.5886,0.3897,0.7265,2000,0.0004998
+Conservative rate (indicator lower 95% bound),L4,Fatality tax τᵐ (deaths per person-year),rho_within,300,0.3257,0.1812,0.4138,2000,0.0004998
+Conservative rate (indicator lower 95% bound),L5,Economic tax τ (recorded loss per unit GDP),rho,300,0.4637,0.2582,0.6407,2000,0.0004998
+Conservative rate (indicator lower 95% bound),L5,Economic tax τ (recorded loss per unit GDP),rho_within,300,0.216,0.07427,0.3402,2000,0.0085
+Without Japan,L1,Settlement excess beyond geography (H1 controls-only residual),rho,217,0.09199,-0.1333,0.3705,2000,0.4725
+Without Japan,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,217,-0.1416,-0.4637,0.1795,2000,0.3955
+Without Japan,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,217,0.1327,-0.1187,0.4054,2000,0.3165
+Without Japan,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,217,-0.1275,-0.4392,0.1984,2000,0.4605
+Without Japan,L3,Seismic hazard (population-weighted PGA),rho,217,0.7089,0.4711,0.8167,2000,0.0004998
+Without Japan,L3,Seismic hazard (population-weighted PGA),rho_within,217,0.3189,0.08433,0.4276,2000,0.0075
+Without Japan,L4,Fatality tax τᵐ (deaths per person-year),rho,217,0.6296,0.3606,0.7651,2000,0.0004998
+Without Japan,L4,Fatality tax τᵐ (deaths per person-year),rho_within,217,0.3245,0.1011,0.4195,2000,0.0015
+Without Japan,L5,Economic tax τ (recorded loss per unit GDP),rho,217,0.4731,0.1654,0.6675,2000,0.0025
+Without Japan,L5,Economic tax τ (recorded loss per unit GDP),rho_within,217,0.2365,-0.01967,0.3832,2000,0.0655
+Without Italy,L1,Settlement excess beyond geography (H1 controls-only residual),rho,261,-0.1404,-0.3819,0.1865,2000,0.3905
+Without Italy,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,261,-0.3983,-0.651,0.0037,2000,0.0545
+Without Italy,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,261,-0.08486,-0.3202,0.2479,2000,0.6015
+Without Italy,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,261,-0.3516,-0.5986,0.03824,2000,0.0815
+Without Italy,L3,Seismic hazard (population-weighted PGA),rho,261,0.5855,0.3033,0.7975,2000,0.0004998
+Without Italy,L3,Seismic hazard (population-weighted PGA),rho_within,261,0.0938,-0.09055,0.3176,2000,0.3555
+Without Italy,L4,Fatality tax τᵐ (deaths per person-year),rho,261,0.5862,0.3642,0.7325,2000,0.0004998
+Without Italy,L4,Fatality tax τᵐ (deaths per person-year),rho_within,261,0.1837,0.04529,0.3413,2000,0.0115
+Without Italy,L5,Economic tax τ (recorded loss per unit GDP),rho,261,0.5333,0.3384,0.6682,2000,0.0004998
+Without Italy,L5,Economic tax τ (recorded loss per unit GDP),rho_within,261,0.1692,0.03653,0.3079,2000,0.0085
+Without Peru,L1,Settlement excess beyond geography (H1 controls-only residual),rho,262,-0.2013,-0.4005,0.1163,2000,0.1865
+Without Peru,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,262,-0.3276,-0.5555,-0.008533,2000,0.0455
+Without Peru,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,262,-0.152,-0.3491,0.1709,2000,0.3285
+Without Peru,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,262,-0.292,-0.5266,0.02618,2000,0.0675
+Without Peru,L3,Seismic hazard (population-weighted PGA),rho,262,0.6528,0.4172,0.7823,2000,0.0004998
+Without Peru,L3,Seismic hazard (population-weighted PGA),rho_within,262,0.2964,0.04598,0.4394,2000,0.0235
+Without Peru,L4,Fatality tax τᵐ (deaths per person-year),rho,262,0.5538,0.3353,0.7097,2000,0.0004998
+Without Peru,L4,Fatality tax τᵐ (deaths per person-year),rho_within,262,0.2545,0.07756,0.3964,2000,0.0035
+Without Peru,L5,Economic tax τ (recorded loss per unit GDP),rho,262,0.4921,0.2256,0.6678,2000,0.0025
+Without Peru,L5,Economic tax τ (recorded loss per unit GDP),rho_within,262,0.1853,0.01502,0.3154,2000,0.0265
+Without Chile,L1,Settlement excess beyond geography (H1 controls-only residual),rho,268,-0.1798,-0.3881,0.1527,2000,0.2495
+Without Chile,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,268,-0.3755,-0.611,-0.03757,2000,0.0295
+Without Chile,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,268,-0.1524,-0.353,0.1846,2000,0.3105
+Without Chile,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,268,-0.3455,-0.5633,0.009073,2000,0.0545
+Without Chile,L3,Seismic hazard (population-weighted PGA),rho,268,0.6254,0.3731,0.7677,2000,0.0004998
+Without Chile,L3,Seismic hazard (population-weighted PGA),rho_within,268,0.2516,0.005128,0.4202,2000,0.0485
+Without Chile,L4,Fatality tax τᵐ (deaths per person-year),rho,268,0.5344,0.3178,0.7052,2000,0.0004998
+Without Chile,L4,Fatality tax τᵐ (deaths per person-year),rho_within,268,0.2384,0.07745,0.362,2000,0.0035
+Without Chile,L5,Economic tax τ (recorded loss per unit GDP),rho,268,0.4507,0.1953,0.6425,2000,0.0015
+Without Chile,L5,Economic tax τ (recorded loss per unit GDP),rho_within,268,0.2222,0.04265,0.3568,2000,0.0185
+Without United States of America,L1,Settlement excess beyond geography (H1 controls-only residual),rho,280,-0.2215,-0.403,0.08615,2000,0.1445
+Without United States of America,L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,280,-0.3782,-0.5944,-0.1047,2000,0.0085
+Without United States of America,L2,Settlement excess beyond boundary proximity (full H1 residual),rho,280,-0.1824,-0.3694,0.1104,2000,0.2035
+Without United States of America,L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,280,-0.3529,-0.5595,-0.06772,2000,0.0155
+Without United States of America,L3,Seismic hazard (population-weighted PGA),rho,280,0.5582,0.2504,0.7484,2000,0.0004998
+Without United States of America,L3,Seismic hazard (population-weighted PGA),rho_within,280,0.2187,-0.0313,0.3963,2000,0.0975
+Without United States of America,L4,Fatality tax τᵐ (deaths per person-year),rho,280,0.4956,0.2689,0.6868,2000,0.0004998
+Without United States of America,L4,Fatality tax τᵐ (deaths per person-year),rho_within,280,0.2259,0.07537,0.3537,2000,0.0015
+Without United States of America,L5,Economic tax τ (recorded loss per unit GDP),rho,280,0.431,0.2002,0.6346,2000,0.0015
+Without United States of America,L5,Economic tax τ (recorded loss per unit GDP),rho_within,280,0.2128,0.0651,0.3324,2000,0.0075

@@ -7,6 +7,7 @@ Case-study inputs with sources and verification status: `case_parameters.csv`.
 
 ```
 python 10_walis_longterm.py   # long-term rates since MIS 5e by boundary type (Table 5, Figure 4a, Figure S3)
+python 10b_walis_checks.py    # tests against zero, GMSL 5 m / 10 m, without high-latitude or drill-core sites
 python 11_case_tei.py         # seismic-cycle TEI_v Monte Carlo (Table 6, Figure 4b)
 python 12_write_h2.py         # writes ../TBET_Data_and_Analysis_H2.docx
 ```

@@ -61,7 +61,7 @@ add(*O, "Subduction", "Full cycle, constant interseismic subsidence (Ikeda et al
 net = lt * T / 1000
 resid = net - co - p100                                  # interseismic term needed to match geology
 t, n, g = tei(co, p100, resid)
-add(*O, "Subduction", "Full cycle constrained by marine terraces (upper bound on |TEI|)", "600-1000", t, n, g,
+add(*O, "Subduction", "Full-cycle scenario forced to match the terrace rate (not observed)", "600-1000", t, n, g,
     "interseismic treated as one net term; any uplift-then-subsidence history lowers TEI further")
 
 # --- Himalaya, Gorkha rupture area (continental collision) -------------------------------------------
@@ -88,8 +88,8 @@ pd.set_option("display.width", 250)
 print(res[["site", "window", "tei_med", "tei_lo", "tei_hi", "net_m_med", "gross_m_med"]].round(3).to_string())
 
 # Figure 5b: TEI by case and window
-fig, ax = plt.subplots(figsize=(8.5, 5.4))
-lab = [f"{r.site}: {r.window}" for r in res.itertuples()]
+fig, ax = plt.subplots(figsize=(9.5, 5.6))
+lab = [f"{r.site}: {r.window}".replace("TEI_A", "TEI$_A$").replace("A- assumed", "A$^-$ assumed") for r in res.itertuples()]
 y = np.arange(len(res))[::-1]
 col = res.boundary_type.map({"Subduction": "#d1495b", "Continental collision": "#edae49",
                              "Intraplate reverse (back-arc)": "#6c757d"})
@@ -97,6 +97,6 @@ ax.errorbar(res.tei_med, y, xerr=[res.tei_med - res.tei_lo, res.tei_hi - res.tei
 ax.scatter(res.tei_med, y, c=col, s=40, zorder=3, edgecolors="k", linewidths=0.4)
 ax.axvline(0, c="k", lw=0.7); ax.axvspan(-0.2, 0.2, color="0.92", zorder=0)
 ax.set_yticks(y, [l if len(l) < 95 else l[:92] + "..." for l in lab], fontsize=7)
-ax.set_xlim(-1.08, 1.08); ax.set_xlabel("TEI$_v$  (−1 net-destructive · 0 balanced · +1 net-creative)")
+ax.set_xlim(-1.08, 1.08); ax.set_xlabel("TEI$_v$  (−1 net-destructive, 0 balanced, +1 net-creative)")
 ax.spines[["top", "right"]].set_visible(False)
-plt.tight_layout(); plt.savefig(OUT / "fig5b_case_tei_by_window.png", dpi=300); plt.close()
+plt.tight_layout(); plt.savefig(OUT / "fig5b_case_tei_by_window.png", dpi=300, bbox_inches="tight"); plt.close()

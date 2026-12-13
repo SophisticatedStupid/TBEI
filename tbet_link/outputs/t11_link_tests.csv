@@ -1,0 +1,21 @@
+spec,test,outcome,statistic,n_sites,est,lo95,hi95,n_boot,p_boot,p_holm
+Main (R = 50 km),L1,Settlement excess beyond geography (H1 controls-only residual),rho,300,-0.1537,-0.3502,0.1383,2000,0.2935,0.587
+Main (R = 50 km),L1,Settlement excess beyond geography (H1 controls-only residual),rho_within,300,-0.3436,-0.5833,-0.02845,2000,0.0395,0.1185
+Main (R = 50 km),L1,Settlement excess beyond geography (H1 controls-only residual),linear,300,-0.8483,-1.827,0.2108,2000,0.1035,0.414
+Main (R = 50 km),L1,Settlement excess beyond geography (H1 controls-only residual),linear_FE,300,-1.337,-2.873,-0.3324,2000,0.0075,0.0375
+Main (R = 50 km),L2,Settlement excess beyond boundary proximity (full H1 residual),rho,300,-0.1141,-0.3112,0.1816,2000,0.4605,0.587
+Main (R = 50 km),L2,Settlement excess beyond boundary proximity (full H1 residual),rho_within,300,-0.3152,-0.5454,-0.006442,2000,0.0475,0.1185
+Main (R = 50 km),L2,Settlement excess beyond boundary proximity (full H1 residual),linear,300,-0.6957,-1.452,0.2912,2000,0.1245,0.414
+Main (R = 50 km),L2,Settlement excess beyond boundary proximity (full H1 residual),linear_FE,300,-1.223,-2.457,-0.2932,2000,0.0105,0.042
+Main (R = 50 km),L3,Seismic hazard (population-weighted PGA),rho,300,0.5947,0.3344,0.7625,2000,0.0004998,0.002499
+Main (R = 50 km),L3,Seismic hazard (population-weighted PGA),rho_within,300,0.2132,-0.01359,0.3906,2000,0.0705,0.1185
+Main (R = 50 km),L3,Seismic hazard (population-weighted PGA),linear,300,2.321,0.9974,4.846,2000,0.0004998,0.002499
+Main (R = 50 km),L3,Seismic hazard (population-weighted PGA),linear_FE,300,0.234,-0.5638,1.221,2000,0.5645,1
+Main (R = 50 km),L4,Fatality tax τᵐ (deaths per person-year),rho,300,0.5319,0.3301,0.6982,2000,0.0004998,0.002499
+Main (R = 50 km),L4,Fatality tax τᵐ (deaths per person-year),rho_within,300,0.2308,0.08186,0.3545,2000,0.0035,0.0175
+Main (R = 50 km),L4,Fatality tax τᵐ (deaths per person-year),linear,300,0.02694,-1.616,2.833,2000,0.7535,0.7535
+Main (R = 50 km),L4,Fatality tax τᵐ (deaths per person-year),linear_FE,300,-2.791,-10.07,1.671,2000,0.5205,1
+Main (R = 50 km),L5,Economic tax τ (recorded loss per unit GDP),rho,300,0.4579,0.2352,0.6334,2000,0.0004998,0.002499
+Main (R = 50 km),L5,Economic tax τ (recorded loss per unit GDP),rho_within,300,0.2048,0.05743,0.3185,2000,0.0065,0.026
+Main (R = 50 km),L5,Economic tax τ (recorded loss per unit GDP),linear,300,0.5434,-0.3599,4.003,2000,0.2695,0.539
+Main (R = 50 km),L5,Economic tax τ (recorded loss per unit GDP),linear_FE,300,-0.4519,-1.06,2.05,2000,0.5375,1

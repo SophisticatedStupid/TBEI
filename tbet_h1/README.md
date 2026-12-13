@@ -26,6 +26,15 @@ python 08_alt_boundaries.py       # without Amur/Yangtze; without orogen steps
 python 10_benefit_index.py        # seven benefit proxies + PCA -> data/processed/benefit.parquet, Table S4
 python 11_mediation.py            # mediation with/without B, 1,000-draw block bootstrap: Table 3b, Figure S4 (~3 min)
 python 11b_component_shares.py    # each proxy alone: Table S5
+python 12_inference_checks.py     # country fixed effects, 10/20-degree clusters, one placebo test per boundary type,
+                                  # Bird-orogen (diffuse deformation) test (~5 min; needs ../tbet_h3/data/processed/country_grid.npz)
+python 13_figures.py              # final Figures 2, 3 and S4 in the common boundary colours (tbet_common.COLORS)
 python 09_write_results.py        # writes ../TBET_Data_and_Analysis_H1.docx from outputs/*.csv
 ```
 Requires: numpy, pandas, geopandas, rasterio, scipy, scikit-learn, statsmodels, lightgbm, shap, libpysal, esda, pyarrow, python-docx.
+
+## Corrections made in review (13 December 2026)
+- `10_benefit_index.py`: the WHYMAP recharge classes were scored in reverse (HYGEO2 11 = very low, 15 = very high per
+  the BGR legend). Scores now increase with recharge; scripts 10, 11 and 11b were rerun.
+- `09_write_results.py`: the leftover wording "in the draft" and the relief percentage (single-entry coefficient)
+  were corrected; new checks from `12_inference_checks.py` are reported in Section 5.2.

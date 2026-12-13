@@ -37,3 +37,8 @@ def add_bands(df, dists=None):
         v = df[f"d_{g}"] if dists is None else dists[g]
         df[f"b_{g}"] = pd.cut(v, BINS, labels=LAB, right=False).astype(str)
     return df
+
+# One colour per boundary type, used in every figure of the paper (colour-blind-safe; rift is purple so that it
+# is not confused with transform teal).
+COLORS = {"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#7b3294"}
+COLORS_BY_NAME = {GROUPS[k]: v for k, v in COLORS.items()}

@@ -1,0 +1,27 @@
+drill-core indicators: 16 ({'Italy': 16})
+                             spec                             setting  n_sites  median  ci_lo  ci_hi  pct_gt_0.1  pct_lt_-0.1  p_wilcoxon_vs_0
+0               Main (as Table 6)                          Subduction      135   0.208  0.183  0.248      88.889        0.000            0.000
+1               Main (as Table 6)               Continental collision       38   0.206  0.059  0.354      63.158        0.000            0.000
+2               Main (as Table 6)                           Transform       24   0.037 -0.012  0.144      37.500        0.000            0.014
+3               Main (as Table 6)                    Divergent / rift       30   0.184  0.135  0.269      73.333        0.000            0.000
+4               Main (as Table 6)  Plate interior / passive (>300 km)       75  -0.043 -0.084 -0.027       4.000       36.000            0.000
+5               GMSL fixed at 5 m                          Subduction      135   0.229  0.204  0.269      91.852        0.000            0.000
+6               GMSL fixed at 5 m               Continental collision       38   0.227  0.065  0.367      63.158        0.000            0.000
+7               GMSL fixed at 5 m                           Transform       24   0.057  0.008  0.163      41.667        0.000            0.001
+8               GMSL fixed at 5 m                    Divergent / rift       30   0.205  0.149  0.289      76.667        0.000            0.000
+9               GMSL fixed at 5 m  Plate interior / passive (>300 km)       75  -0.023 -0.065 -0.014       6.667       34.667            0.000
+10             GMSL fixed at 10 m                          Subduction      135   0.188  0.162  0.229      84.444        0.000            0.000
+11             GMSL fixed at 10 m               Continental collision       38   0.186  0.025  0.327      63.158        0.000            0.000
+12             GMSL fixed at 10 m                           Transform       24   0.016 -0.033  0.123      37.500        0.000            0.103
+13             GMSL fixed at 10 m                    Divergent / rift       30   0.164  0.115  0.248      66.667        0.000            0.000
+14             GMSL fixed at 10 m  Plate interior / passive (>300 km)       75  -0.063 -0.104 -0.047       2.667       40.000            0.000
+15  Sites poleward of 50° dropped                          Subduction      135   0.208  0.183  0.248      88.889        0.000            0.000
+16  Sites poleward of 50° dropped               Continental collision       38   0.206  0.059  0.343      63.158        0.000            0.000
+17  Sites poleward of 50° dropped                           Transform       22   0.041 -0.012  0.152      40.909        0.000            0.016
+18  Sites poleward of 50° dropped                    Divergent / rift       30   0.184  0.135  0.269      73.333        0.000            0.000
+19  Sites poleward of 50° dropped  Plate interior / passive (>300 km)       51  -0.022 -0.038 -0.017       5.882       15.686            0.005
+20  Drill-core indicators dropped                          Subduction      135   0.208  0.183  0.248      88.889        0.000            0.000
+21  Drill-core indicators dropped               Continental collision       38   0.206  0.059  0.354      63.158        0.000            0.000
+22  Drill-core indicators dropped                           Transform       24   0.037 -0.008  0.144      37.500        0.000            0.014
+23  Drill-core indicators dropped                    Divergent / rift       30   0.184  0.135  0.269      73.333        0.000            0.000
+24  Drill-core indicators dropped  Plate interior / passive (>300 km)       68  -0.038 -0.050 -0.022       4.412       29.412            0.000

@@ -103,7 +103,10 @@ cBL = t8b.loc["fatality elasticity, loss events (beta_L)"]
 dL = t8b.loc["beta_L - (gamma-1)"]
 dA = t8b.loc["beta - (gamma-1)"]
 sel = pd.read_csv(OUT / "t8d_loss_reporting.csv").iloc[0]
-rob_b = t8c[t8c.term == "lgdp"]
+rob_b = t8c[(t8c.term == "lgdp") & ~t8c.model.str.startswith("Loss")]    # fatality models only
+imp = pd.read_csv(OUT / "t8e_loss_imputation.csv").set_index("sample")   # from 15b_loss_imputation.py
+IM, IL, IH = (imp.loc[f"Imputed: class {k}"] for k in ("median", "25th percentile", "75th percentile"))
+lossWGI = t8c[t8c.model.str.startswith("Loss") & (t8c.term == "lgdp")].iloc[0]
 W = "World"
 w = t7[t7.setting == W].iloc[0]
 I = T7("Interior (>500 km)", ">500 km")
@@ -176,7 +179,11 @@ P("Here f(M) is a quadratic in magnitude, and pop_k is the population in the 0�
   f"({n_loss} events, {n_loss_cty} countries). Because exposed GDP is exposed population × GDP per capita, the "
   "income elasticity of the loss ratio is γ − 1, where γ is the coefficient on log GDP per capita. H3 predicts "
   "β < γ − 1. Standard errors are clustered by country. The contrast is bootstrapped by resampling countries "
-  f"({int(dL.n_boot)} draws).")
+  f"({int(dL.n_boot)} draws). Dollar losses are reported more often for richer countries, which can bias γ. Most "
+  "NCEI-listed events without a dollar figure still carry a damage class (about < US$ 1 M, 1–5 M, 5–24 M and "
+  "≥ 25 M at the time), so the contrast was repeated after giving each such event the median real loss of reported "
+  "events in the same class, with the class 25th and 75th percentiles as bounds. This raises the loss sample from "
+  f"{n_loss} to {int(IM.events)} events in {int(IM.countries)} countries.")
 P("Country-level model (hazard × income).", bold=True)
 P(f"For {n_c} countries with at least 0.5 million people, deaths and losses for 1960–2023 were modelled with Poisson "
   "pseudo-maximum likelihood (Santos Silva and Tenreyro, 2006), using log person-years or log GDP-years as offset. "
@@ -221,7 +228,7 @@ P("Table 7. Tectonic tax by nearest plate-boundary type and distance band, 1960�
   "GEM 475-yr rock PGA. Recorded losses are lower bounds, because NCEI gives a dollar figure for only part of damaging "
   "events (Section 5.4.4).", italic=True, size=9)
 
-d.add_heading("5.4.2 Event level: income lowers deaths faster than losses", 3)
+d.add_heading("5.4.2 Event level: income lowers both deaths and losses", 3)
 P(f"With hazard and exposure held fixed, the fatality rate falls with income. The elasticity is β = {A1.coef:.2f} "
   f"(95% CI {A1.lo95:.2f} to {A1.hi95:.2f}; p = {pval(A1.p)}; Table 8). For the same earthquake and the same number of "
   f"people nearby, a country at US$ 1,000 per head is expected to lose {ratio_1k_30k:.1f} times as many lives as one at "
@@ -233,10 +240,29 @@ P(f"Losses behave differently. Among events with a dollar figure, losses rise wi
   f"falls, with an elasticity of γ − 1 = {cL.estimate:.2f} (bootstrap 95% CI {cL.boot_lo95:.2f} to "
   f"{cL.boot_hi95:.2f}). On exactly the same events the fatality elasticity is {cBL.estimate:.2f} "
   f"({cBL.boot_lo95:.2f} to {cBL.boot_hi95:.2f}). The difference, {dL.estimate:.2f} (95% CI {dL.boot_lo95:.2f} to "
-  f"{dL.boot_hi95:.2f}; one-sided p = {dL.p_one_sided:.3f}), is the test of H3 and supports it: the fatality component "
-  "of the tectonic tax falls more steeply with income than the economic component. Comparing the full-sample "
+  f"{dL.boot_hi95:.2f}; one-sided p = {dL.p_one_sided:.3f}), would support H3: on these events the fatality "
+  "component of the tax falls more steeply with income than the economic component. Comparing the full-sample "
   f"fatality elasticity with the loss subsample gives the same sign but a weaker contrast ({dA.estimate:.2f}, "
-  f"{dA.boot_lo95:.2f} to {dA.boot_hi95:.2f}), because the two samples differ.")
+  f"{dA.boot_lo95:.2f} to {dA.boot_hi95:.2f}).")
+P(f"The contrast does not survive the reporting bias. When the {int(IM.events) - n_loss} NCEI-listed events with only a "
+  f"damage class are added, the loss ratio falls with income about as fast as deaths: the loss-ratio elasticity is "
+  f"{IM.loss_ratio_elasticity:.2f} (95% CI {IM.lr_lo:.2f} to {IM.lr_hi:.2f}) and the fatality elasticity on the same "
+  f"{int(IM.events)} events {IM.fatality_elasticity:.2f} ({IM.fe_lo:.2f} to {IM.fe_hi:.2f}). Their difference is "
+  f"{IM.difference:+.2f} ({IM.d_lo:.2f} to {IM.d_hi:.2f}; one-sided p = {IM.p_one_sided:.2f}), and "
+  f"{IL.difference:+.2f} and {IH.difference:+.2f} with the lower and upper class values (Table S3b). The steeper fall of "
+  "deaths seen in reported losses therefore comes mostly from which losses get reported: the events that go "
+  "unpriced are disproportionately small-loss events in poorer countries. At fixed hazard and exposure, income lowers "
+  "both components of the tax, by roughly similar proportions.")
+it = imp.reset_index()
+table(it, ["sample", "events", "loss_ratio_elasticity", "lr_lo", "lr_hi", "fatality_elasticity", "fe_lo", "fe_hi",
+           "difference", "d_lo", "d_hi", "p_one_sided"],
+      fmt={"events": f0, **{k: f2 for k in ["loss_ratio_elasticity", "lr_lo", "lr_hi", "fatality_elasticity",
+                                            "fe_lo", "fe_hi", "difference", "d_lo", "d_hi", "p_one_sided"]}},
+      header=["Loss sample", "Events", "Loss-ratio elasticity", "2.5%", "97.5%", "Fatality elasticity", "2.5%",
+              "97.5%", "Difference", "2.5%", "97.5%", "One-sided p"], size=8)
+P("Table S3b. H3 contrast with unreported losses imputed from NCEI damage classes (median, 25th or 75th percentile of "
+  "reported real losses in the same class). Fatality and loss-ratio elasticities on the same events; 95% intervals from "
+  "a country bootstrap (300 draws).", italic=True, size=9)
 t8s = t8.copy()
 t8s["model"] = t8s.model.str.replace("$", "US$", regex=False)
 table(t8s, ["model", "term", "coef", "lo95", "hi95", "p", "n"],
@@ -252,21 +278,32 @@ P("Table 8. Event-level models. Top: income coefficients (lgdp = log GDP per cap
   italic=True, size=9)
 fig(OUT / "fig6_partial_dependence.png",
     "Figure 5. (a) Modelled fatality rate and loss ratio relative to a country at US$ 1,000 per head, with hazard and "
-    "exposure fixed (shading: 95% CI). (b) Raw ratios for M ≥ 6.5 events by income quintile, with no controls.")
+    "exposure fixed (shading: 95% CI). Solid blue: loss ratio when unreported losses are imputed from NCEI damage "
+    "classes. (b) Raw ratios for M ≥ 6.5 events by income quintile, with no controls.")
 
-d.add_heading("5.4.3 Country level: adaptive capacity matters most where hazard is high", 3)
+d.add_heading("5.4.3 Country level: income, hazard and governance", 3)
 P(f"Across all {n_c} countries, the income elasticity of τᵐ is near zero at the reference hazard of 0.1 g, but the "
   f"hazard × income term is negative ({t9b.loc['hazard x income', 'deaths']:.2f}). Income therefore matters more where "
   f"shaking is stronger: the elasticity is {t9b.loc['income elasticity at 0.4 g', 'deaths']:.2f} at 0.4 g. For τ the "
   f"interaction is {t9b.loc['hazard x income', 'loss']:+.2f}. The difference between the two interactions, "
   f"{ci['diff']:.2f} (95% CI {ci.diff_lo95:.2f} to {ci.diff_hi95:.2f}; one-sided p = {ci.p_one_sided_diff_ge0:.3f}), "
   f"has the sign H3 predicts. Among the {n_ch} high-hazard countries the interaction for deaths is "
-  f"{c_int_d.coef:.2f} (p = {pval(c_int_d.p)}), against {c_int_l.coef:.2f} (p = {c_int_l.p:.2f}) for losses (Table 9).")
+  f"{c_int_d.coef:.2f} (p = {pval(c_int_d.p)}), against {c_int_l.coef:.2f} (p = {c_int_l.p:.2f}) for losses (Table 9). "
+  f"Two results run against H3 and must be weighed with this. At the reference hazard the loss ratio falls with income "
+  f"({C9('All countries (pop >= 0.5 M)', 'tau loss / GDP', 'lgdp').coef:.2f}, "
+  f"p = {C9('All countries (pop >= 0.5 M)', 'tau loss / GDP', 'lgdp').p:.2f}) while the death rate does not "
+  f"({C9('All countries (pop >= 0.5 M)', 'tau_m deaths / person-yr', 'lgdp').coef:+.2f}, "
+  f"p = {C9('All countries (pop >= 0.5 M)', 'tau_m deaths / person-yr', 'lgdp').p:.2f}), and among high-hazard "
+  f"countries richer ones have higher death rates at 0.1 g "
+  f"({C9('Hazard PGA >= 0.1 g', 'tau_m deaths / person-yr', 'lgdp').coef:+.2f}, "
+  f"p = {C9('Hazard PGA >= 0.1 g', 'tau_m deaths / person-yr', 'lgdp').p:.2f}). The country cross-section rests on "
+  f"{n_c} countries whose totals are dominated by a few disasters, and its losses are recorded losses only, so it "
+  "cannot by itself settle H3.")
 P(f"Government effectiveness carries much of the fatality effect. Adding it to the all-country model gives "
   f"{c_ge_d.coef:.2f} log points per standard deviation for τᵐ (p = {c_ge_d.p:.3f}; about "
   f"{-pct(c_ge_d.coef):.0f}% fewer deaths per SD), and {c_ge_dh.coef:.2f} (p = {c_ge_dh.p:.3f}) among high-hazard "
-  f"countries. For τ it gives {c_ge_l.coef:.2f} (p = {c_ge_l.p:.2f}). Governance lowers deaths but not the economic "
-  "toll, the same asymmetry H3 predicts for income. This matches Ambraseys and Bilham's (2011) finding that most deaths "
+  f"countries. For τ it gives {c_ge_l.coef:.2f} (p = {c_ge_l.p:.2f}). Governance lowers deaths but not the recorded "
+  "economic toll, although recorded losses carry the reporting bias shown in Section 5.4.2. This matches Ambraseys and Bilham's (2011) finding that most deaths "
   "from building collapse occur in countries perceived as corrupt. At event level, however, governance adds nothing once "
   f"GDP is in the model ({R('1997-2023, + government effectiveness (WGI)', 'gov_eff').coef:.2f}, "
   f"p = {R('1997-2023, + government effectiveness (WGI)', 'gov_eff').p:.2f}; {geo:,} events since 1997). Long-run "
@@ -300,8 +337,9 @@ P("With continent fixed effects and in the shorter post-1997 sample the interval
 P(f"Dollar losses are more often reported for richer countries. Among NCEI-listed events, the odds of a dollar figure "
   f"rise with log GDP per capita (logit {sel.coef:.2f}, p = {sel.p:.3f}). If the unreported losses in poorer countries "
   "are relatively large, the true loss-ratio elasticity is more negative than estimated, and the gap with the fatality "
-  "elasticity would narrow. Using only events with a reported loss for both outcomes, as in the main contrast, "
-  "limits but does not remove this bias.")
+  "elasticity would narrow. Section 5.4.2 shows that it does: with imputed losses the gap disappears. In the "
+  f"1997–2023 sample with government effectiveness the loss-ratio elasticity is even positive "
+  f"({lossWGI.coef - 1:+.2f}; Table S3).")
 rb = t8c.copy()
 table(rb, ["model", "term", "coef", "lo95", "hi95", "p", "n"],
       fmt={"coef": f2, "lo95": f2, "hi95": f2, "p": pval, "n": f0},
@@ -314,24 +352,22 @@ d.add_heading("Summary for the abstract and Section 7.2", 2)
 P("Abstract sentence:", bold=True)
 P(f"Since 1960, people living within 500 km of a plate boundary have died in earthquakes at "
   f"{dr_lo:.1f}–{dr_hi:.1f} per 100,000 per year, 12–21 times the rate in plate interiors. For the same earthquake and "
-  f"exposure, each doubling of income lowers the death toll by {-pct(A1.coef * np.log(2)):.0f}% "
-  f"({-pct(cBL.estimate * np.log(2)):.0f}% among events with recorded losses) but the loss ratio by only "
-  f"{-pct(cL.estimate * np.log(2)):.0f}%, so adaptive capacity reduces the fatality component of "
-  "the tectonic tax more than its economic component.")
+  f"exposure, each doubling of income lowers the death toll by {-pct(A1.coef * np.log(2)):.0f}% and, once unreported "
+  f"losses are accounted for, the loss ratio by {-pct(IM.loss_ratio_elasticity * np.log(2)):.0f}%.")
 P("Section 7.2 replacement for '[Interpret your results here]':", bold=True)
 P("The tectonic tax is real and concentrated: almost all earthquake deaths of the past six decades fell on the ~60% of "
-  "humanity living near plate boundaries. The tax is paid differently, not uniformly. Rich, well-governed societies such "
-  "as Japan, Chile and New Zealand face some of the highest hazard on Earth and still lose a large share of GDP, but "
-  "lose comparatively few lives. Poorer societies at similar hazard, such as Peru, Guatemala and Nicaragua, lose "
-  "ten times as many people per head. This is the sense in which "
-  "adaptive capacity moderates the tax. Building codes, enforcement and effective government turn a mortal risk into a "
-  "financial one. They do not remove the tax, and recorded losses as a share of GDP fall only slowly with income. Force's "
-  "(2008) observation that long-lived civilisations lay away from boundaries may reflect a pre-modern world in which the "
-  "tax was paid in lives. Our results suggest modern adaptive capacity changes the currency of the tax more than its size.")
+  "humanity living near plate boundaries. It is paid unevenly. Rich, well-governed societies such as Japan, Chile and "
+  "New Zealand face some of the highest hazard on Earth and lose comparatively few lives, while poorer societies at "
+  "similar hazard, such as Peru, Guatemala and Nicaragua, lose about ten times as many people per head. At fixed hazard "
+  "and exposure, income lowers the death rate and, once unreported losses are counted, the loss ratio by about as "
+  "much. The impression that adaptive capacity turns a mortal risk into a financial one comes mostly from which losses "
+  "get reported. Force's (2008) observation that long-lived civilisations lay away from boundaries may reflect a "
+  "pre-modern world in which the tax was paid in lives. Today it is still paid in both lives and money, and adaptive "
+  "capacity lowers both.")
 P("Verdict on H3:", bold=True)
 bullets([
-    "Supported: the fatality rate falls with income at fixed hazard and exposure, and faster than the loss ratio on the "
-    "same events.",
+    "Not supported in its distinctive form: the fatality rate and the loss ratio both fall with income at fixed hazard "
+    "and exposure; the steeper fall of deaths holds only when unreported losses are left out.",
     "Partly supported: the hazard × income interaction has the predicted sign and is significant for deaths among "
     "high-hazard countries, but the all-country contrast is borderline.",
     "Governance (WGI) lowers deaths at country level but adds nothing at event level once income is included.",
@@ -341,12 +377,17 @@ d.add_heading("Limitations to add to Section 7.4", 2)
 bullets([
     "Results are associations. Income and governance also stand for building stock, settlement history and reporting "
     "practice.",
-    "NCEI dollar losses are incomplete and more often missing for poorer countries. Recorded τ is a lower bound, and "
-    "the loss-ratio elasticity may be biased toward zero.",
+    "NCEI dollar losses are incomplete and more often missing for poorer countries. Recorded τ is a lower bound. "
+    "Imputing unreported losses from damage classes removes the deaths–losses contrast, but class-based values are "
+    "themselves approximate.",
+    "The tax counts earthquake and tsunami deaths only. Volcanic eruptions, which also follow from boundary processes, "
+    "are not included.",
+    "Each cell and event is classed by its nearest boundary line. This misplaces some disasters: Aceh 2004 falls in the "
+    "rift class, and Tangshan 1976 was an intraplate event near the weakly constrained Amur–Yangtze boundary.",
     "Exposure is population within fixed rings, not modelled shaking. A ShakeMap/PAGER-based exposure (Jaiswal and "
     "Wald, 2010) would be sharper for large offshore events such as Tohoku 2011.",
-    "Ten events account for three-quarters of deaths. Estimates survive dropping them, but class totals in Table 7 "
-    "depend on a few disasters.",
+    "Ten events account for three-quarters of deaths, as expected for the heavy-tailed toll of earthquakes (Holzer and "
+    "Savage, 2013). Estimates survive dropping them, but class totals in Table 7 depend on a few disasters.",
     "Modelled expected annual loss (GEM) was not used. Repeating 5.4.3 with GEM AAL would separate observed from "
     "expected tax.",
     "GDP per capita is national. Subnational income (Kummu et al., 2018) would sharpen the exposure–income match within "
@@ -361,6 +402,14 @@ P("ComCat (earthquake.usgs.gov/fdsnws), NCEI Significant Earthquake Database (ng
 d.add_heading("References to add (verify volume and page numbers before submission)", 2)
 for r in [
     "Ambraseys, N., & Bilham, R. (2011). Corruption kills. Nature, 469, 153–155.",
+    "Anbarci, N., Escaleras, M., & Register, C. A. (2005). Earthquake fatalities: the interaction of nature and political "
+    "economy. Journal of Public Economics, 89(9–10), 1907–1933. https://doi.org/10.1016/j.jpubeco.2004.08.002",
+    "Escaleras, M., Anbarci, N., & Register, C. A. (2007). Public sector corruption and major earthquakes: a potentially "
+    "deadly interaction. Public Choice, 132(1–2), 209–230. https://doi.org/10.1007/s11127-007-9148-y",
+    "Holzer, T. L., & Savage, J. C. (2013). Global earthquake fatalities and population. Earthquake Spectra, 29(1), "
+    "155–175. https://doi.org/10.1193/1.4000106",
+    "Keefer, P., Neumayer, E., & Plümper, T. (2011). Earthquake propensity and the politics of mortality prevention. "
+    "World Development, 39(9), 1530–1541. https://doi.org/10.1016/j.worlddev.2011.02.010",
     "Bolt, J., & van Zanden, J. L. (2024). Maddison-style estimates of the evolution of the world economy: a new 2023 "
     "update. Journal of Economic Surveys. [verify volume/pages]",
     "Jaiswal, K., & Wald, D. J. (2010). An empirical model for global earthquake fatality estimation. Earthquake "

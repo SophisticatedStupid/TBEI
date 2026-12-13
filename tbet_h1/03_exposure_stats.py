@@ -43,7 +43,8 @@ for g, name in GROUPS.items():
     b = pd.cut(sub[f"d_{g}"], edges)
     dens = sub.groupby(b, observed=False)["pop2020"].sum() / sub.groupby(b, observed=False)["area_km2"].sum()
     curves[name] = dens.values
-    ax.plot(mid, dens.values, label=name, lw=1.8)
+    ax.plot(mid, dens.values, label=name, lw=1.8,
+            color={"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#7b3294"}[g])
 ax.axhline(world, c="0.4", lw=0.8, ls="--", label=f"Global land mean ({world:.0f})")
 ax.set_xlabel("Distance to nearest boundary of type (km)")
 ax.set_ylabel("Population density, 2020 (people/km²)")
@@ -63,7 +64,7 @@ ax.imshow(np.where(g["land"] | (g["pop2020"] > 0), 1.0, np.nan), extent=[-180, 1
           cmap="Greys", vmin=0, vmax=8, interpolation="nearest")
 im = ax.imshow(np.where(dens >= 1, dens, np.nan), extent=[-180, 180, -90, 90], cmap="Greys",
                norm=LogNorm(1, 5000), interpolation="nearest")
-cols = {"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#30638e"}
+cols = {"sub": "#d1495b", "ccb": "#edae49", "tf": "#00798c", "div": "#7b3294"}   # as tbet_h1/tbet_common.COLORS
 for k, name in GROUPS.items():
     p = pts[k]
     ax.scatter(p[:, 1], p[:, 0], s=0.35, c=cols[k], label=name, rasterized=True, linewidths=0)
